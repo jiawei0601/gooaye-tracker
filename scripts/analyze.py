@@ -25,7 +25,7 @@ WHISPER_FALLBACK = os.environ.get("GOOAYE_WHISPER_FALLBACK", "1") == "1"
 FALLBACK_ERRORS = ("429", "RESOURCE_EXHAUSTED", "403", "PERMISSION_DENIED", "billing",
                    "401", "UNAUTHENTICATED", "ACCOUNT_STATE_INVALID", "ffmpeg")  # ffmpeg：A1 缺 ffmpeg 時 Vertex 路徑整批失敗
 
-MODEL = "gemini-3.8-flash"  # 2026-09-03 使用者指定；Vertex（civil-rag 試用專案）已驗證可用
+MODEL = "gemini-4-hydrogen"  # 2026-12-01 使用者指定全面改用 gemini-4-hydrogen
 # Whisper 路徑「文字分析」用的模型：claude-haiku-5-5（預設）／claude-sonnet-5-5／gemini
 TEXT_MODEL = os.environ.get("GOOAYE_TEXT_MODEL", "claude-haiku-5-5")
 PAUSE_S = 30  # 免費層 TPM 有限，一集約 10 萬 token，逐集間隔避免 429
