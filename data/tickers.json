@@ -397,6 +397,12 @@
   "market": "US",
   "timeline": [
    {
+    "ep": "EP717",
+    "date": "2026-11-25",
+    "stance": "觀察",
+    "argument": "主持人預期 SpaceX 與 Tesla 可能合併，認為馬斯克掌握更多主導權後能推動大事，未表態買賣。"
+   },
+   {
     "ep": "EP707",
     "date": "2026-10-21",
     "stance": "看多",
@@ -1855,9 +1861,9 @@
     "argument": "長期看好但已減碼，短期不追買，等回檔後再考慮。"
    }
   ],
-  "mentions": 243,
-  "latest_stance": "看多",
-  "latest_date": "2026-10-21"
+  "mentions": 244,
+  "latest_stance": "觀察",
+  "latest_date": "2026-11-25"
  },
  "AAPL": {
   "name": "蘋果",
@@ -2845,6 +2851,12 @@
   "market": "TW",
   "timeline": [
    {
+    "ep": "EP719",
+    "date": "2026-12-02",
+    "stance": "看多",
+    "argument": "適合想做被動長期投資的人，不擇時、不擇市，自己為孩子持續買進。"
+   },
+   {
     "ep": "EP716",
     "date": "2026-11-21",
     "stance": "看多",
@@ -3247,9 +3259,9 @@
     "argument": "適合指數投資者，成交量較大，長期報酬優於0056。"
    }
   ],
-  "mentions": 67,
+  "mentions": 68,
   "latest_stance": "看多",
-  "latest_date": "2026-11-21"
+  "latest_date": "2026-12-02"
  },
  "SPY": {
   "name": "SPDR S&P 500 ETF",
@@ -4089,6 +4101,12 @@
   "name": "台積電",
   "market": "TW",
   "timeline": [
+   {
+    "ep": "EP719",
+    "date": "2026-12-02",
+    "stance": "觀察",
+    "argument": "過去一兩個月還是便宜股，現在因中小型股大跌而相對變貴，不能無腦買。"
+   },
    {
     "ep": "EP716",
     "date": "2026-11-21",
@@ -5914,9 +5932,9 @@
     "argument": "主持人僅提及台積電在大跌中下跌，未表態看法。"
    }
   ],
-  "mentions": 304,
-  "latest_stance": "看多",
-  "latest_date": "2026-11-21"
+  "mentions": 305,
+  "latest_stance": "觀察",
+  "latest_date": "2026-12-02"
  },
  "3443": {
   "name": "創意電子",
@@ -10276,6 +10294,18 @@
   "market": "US",
   "timeline": [
    {
+    "ep": "EP719",
+    "date": "2026-12-02",
+    "stance": "觀察",
+    "argument": "公司宣布 NVIDIA Space Computing 等太空運算規劃，相關題材已被供應鏈提前追蹤，但老黃的聽證會有政治風險，需要觀察。"
+   },
+   {
+    "ep": "EP717",
+    "date": "2026-11-25",
+    "stance": "觀察",
+    "argument": "主持人討論市場對 NVIDIA 可能買回股票或下修財測的猜測，未明確表態。"
+   },
+   {
     "ep": "EP716",
     "date": "2026-11-21",
     "stance": "看多",
@@ -12028,9 +12058,9 @@
     "argument": "護城河寬、體質強，是股災時值得加碼的科技龍頭。"
    }
   ],
-  "mentions": 292,
-  "latest_stance": "看多",
-  "latest_date": "2026-11-21"
+  "mentions": 294,
+  "latest_stance": "觀察",
+  "latest_date": "2026-12-02"
  },
  "SPCE": {
   "name": "Virgin Galactic",
@@ -14419,6 +14449,12 @@
   "market": "TW",
   "timeline": [
    {
+    "ep": "EP719",
+    "date": "2026-12-02",
+    "stance": "觀察",
+    "argument": "作為市場上「買大立光轉買鬱金香、二線補漲」聯想方式的例子，他個人不喜歡這種做法。"
+   },
+   {
     "ep": "EP710",
     "date": "2026-10-31",
     "stance": "觀察",
@@ -14545,9 +14581,9 @@
     "argument": "技術領先但老闆保守，股價停滯"
    }
   ],
-  "mentions": 21,
+  "mentions": 22,
   "latest_stance": "觀察",
-  "latest_date": "2026-10-31"
+  "latest_date": "2026-12-02"
  },
  "3034": {
   "name": "聯詠",
@@ -26206,6 +26242,12 @@
   "market": "US",
   "timeline": [
    {
+    "ep": "EP717",
+    "date": "2026-11-25",
+    "stance": "觀察",
+    "argument": "主持人將其歸為美股資安股，認為長期表現強勢，但未推薦。"
+   },
+   {
     "ep": "EP686",
     "date": "2026-08-08",
     "stance": "看多",
@@ -26416,9 +26458,9 @@
     "argument": "雲端概念股之一，屬於主持人配置的族群。"
    }
   ],
-  "mentions": 35,
-  "latest_stance": "看多",
-  "latest_date": "2026-08-08"
+  "mentions": 36,
+  "latest_stance": "觀察",
+  "latest_date": "2026-11-25"
  },
  "DDOG": {
   "name": "DataDog",
@@ -30475,6 +30517,12 @@
   "market": "private",
   "timeline": [
    {
+    "ep": "EP717",
+    "date": "2026-11-25",
+    "stance": "觀察",
+    "argument": "主持人提到 SpaceX 與 xAI 的算力租賃價格可能下修，若 NeoCloud 崩壞，馬斯克可能成為最終贏家。"
+   },
+   {
     "ep": "EP713",
     "date": "2026-11-11",
     "stance": "觀察",
@@ -30523,9 +30571,9 @@
     "argument": ""
    }
   ],
-  "mentions": 8,
+  "mentions": 9,
   "latest_stance": "觀察",
-  "latest_date": "2026-11-11"
+  "latest_date": "2026-11-25"
  },
  "RYAAY": {
   "name": "Ryanair Holdings",
