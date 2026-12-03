@@ -358,6 +358,7 @@ def main():
         return 0
 
     processed = []
+    failed = {}
     for i, key in enumerate(todo):
         try:
             if TRANSCRIBER == "whisper":
@@ -370,6 +371,7 @@ def main():
             processed.append(key)
         except Exception as e:
             print(f"{key}: ❌ {e}", flush=True)
+            failed[key] = str(e)[:200]
             if (TRANSCRIBER != "whisper" and WHISPER_FALLBACK and colab_available()
                     and any(m in str(e) for m in FALLBACK_ERRORS)):
                 print(f"{key}: 改走 Whisper 備援通道", flush=True)
@@ -379,11 +381,13 @@ def main():
                     eps[key]["via"] = "whisper-fallback"
                     save_episodes(eps)
                     processed.append(key)
+                    del failed[key]
                     if i < len(todo) - 1:
                         time.sleep(pause)
                     continue
                 except Exception as e2:
                     print(f"{key}: ❌ Whisper 備援也失敗：{e2}", flush=True)
+                    failed[key] = str(e2)[:200]
             if "429" in str(e) or "RESOURCE_EXHAUSTED" in str(e):
                 print("限流/額度耗盡，本批停止；剩餘集數留給下次排程", flush=True)
                 break
@@ -393,6 +397,11 @@ def main():
     # 給 daily.py 判斷要通知哪些集數
     (ANALYSES / ".last_processed.json").write_text(
         json.dumps(processed), encoding="utf-8")
+    marker = ANALYSES / ".last_failed.json"
+    if failed:
+        marker.write_text(json.dumps(failed, ensure_ascii=False), encoding="utf-8")
+    else:
+        marker.unlink(missing_ok=True)
     return 0
 
 

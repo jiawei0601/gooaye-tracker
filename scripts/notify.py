@@ -34,6 +34,16 @@ def send(token, chat_id, text):
         urllib.request.urlopen(req, timeout=15)
 
 
+def send_alert(text):
+    """發送純文字訊息；缺 Telegram 設定時印訊息並回傳 False。"""
+    token, chat_id = load_tg()
+    if not token or not chat_id:
+        print("❌ 找不到 ~/.claude/telegram.env 的 bot 設定")
+        return False
+    send(token, chat_id, text)
+    return True
+
+
 def format_msg(a):
     lines = [f"🎙️ 股癌 {a['ep_key']} ｜ {a['title']}（{a['pubdate']}）", "",
              a.get("summary", "")]

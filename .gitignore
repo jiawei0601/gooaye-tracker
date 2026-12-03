@@ -11,3 +11,4 @@ data/external/
 data/rag/
 data/extras/
 data/twin_usage.jsonl
+data/analyses/.last_failed.json

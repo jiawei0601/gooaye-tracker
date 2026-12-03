@@ -28,7 +28,14 @@ _TS_LINE = re.compile(r"^\[\d{1,3}:\d{2}(?::\d{2})?\]", re.M)
 
 def find_colab():
     """回傳 colab 執行檔路徑；找不到回傳 None。"""
-    return os.environ.get("COLAB_BIN") or shutil.which("colab")
+    found = os.environ.get("COLAB_BIN") or shutil.which("colab")
+    if found:
+        return found
+    # cron 的 PATH 不含 ~/.local/bin，uv tool 裝的 colab 在這裡
+    fallback = Path.home() / ".local" / "bin" / "colab"
+    if fallback.is_file() and os.access(fallback, os.X_OK):
+        return str(fallback)
+    return None
 
 
 def whisper_transcript(key: str, audio_url: str, model: str = "large-v3",
