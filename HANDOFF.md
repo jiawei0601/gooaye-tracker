@@ -1,5 +1,22 @@
 # HANDOFF — gooaye-tracker
 
+## A1 排程找不到 colab、延遲集數漏推播已修（2026-12-03，Claude Code）
+- 現況：語料到 EP719，EP710–EP719 的摘要都已推到 Telegram；A1 排程照常（台北週三／六 17:05、20:05）。
+- 事故：A1 cron 的 PATH 只有 `/usr/bin:/bin`，`colab` 在 `~/.local/bin`，`find_colab()` 只查 `COLAB_BIN` 與 PATH，所以 11-25 起 EP717、EP718、EP719 每次排程都印「找不到 colab CLI」（daily.log 共 12 次），沒有任何告警，使用者一週後才發現。11-22 的驗證是用完整路徑跑 `colab whoami`，沒測到 `shutil.which`。
+- 另一個洞：`daily.py` 只推播發布日 5 天內的集數，11-22 補跑的 EP710–EP714 因此從未推播。
+- 修法：
+  - 程式（commit 57999e6）：`find_colab()` 加 `~/.local/bin/colab` 後援；推播視窗改為 `NOTIFY_WINDOW_DAYS = 30`；`analyze.py` 把最終失敗的集數寫到 `data/analyses/.last_failed.json`（已 gitignore），`daily.py` 讀後發一則 Telegram 告警並刪檔，告警失敗不中斷後續流程。
+  - 主機：chang 的 crontab 頂端加 `COLAB_BIN=/home/chang/.local/bin/colab`（原 crontab 備份 `~/crontab.bak-20261202`）。程式已有後援，這行是雙保險；chu-podcast-tracker 尚未改程式，目前靠這行找到 colab。
+  - 不要把 `~/.local/bin` 加進 cron 的 PATH：該目錄的 `uv`、`python3.11`、`python3.12` 是 x86 版，在 A1 上會 segfault。
+- 驗證（都在 A1，以 `env -i HOME=… PATH=/usr/bin:/bin` 模擬 cron）：
+  - 帶 `COLAB_BIN` 跑 `run_vm.sh`：EP719、EP717 完成（commit 4681312）；EP718 該次遇 Colab 配置 T4 回 `Service Unavailable`，屬 Colab 端暫時性錯誤。
+  - 拉到 57999e6 後、**不帶** `COLAB_BIN` 跑 `run_vm.sh`：EP718 完成並自動推播（commit ccec79d）；`find_colab()` 回 `/home/chang/.local/bin/colab`。
+  - 手動補推：`notify.py EP710 EP711 EP712 EP713 EP714`、`notify.py EP717`，皆回「已推播」。
+  - 告警通道：在 A1 放一份假的 `.last_failed.json` 呼叫 `daily.alert_failures()`，實發一則測試訊息、檔案隨後被刪。
+  - 每次跑完 `colab sessions` 皆無活動 VM。
+- 未在 A1 實測的部分：30 天視窗（EP718 剛好落在舊的 5 天內）與 `analyze.py` 寫 `.last_failed.json`（這次重跑沒有失敗），這兩項只有本機假資料測試與讀碼。
+- 待辦：chu-podcast-tracker 有同樣的 5 天規則與無告警問題，積壓 3 集會在下次排程（台北週四 21:05）補上，其中超過 5 天的不會推播；是否套用同一修補待使用者決定。
+
 ## Whisper 備援通道已實作（2026-11-22，Claude Code）
 
 ### A1 已切為 Whisper 模式並補跑完成（2026-11-22 深夜）
@@ -9,7 +26,7 @@
 - 抽查 EP715：只抓到 1 檔標的（NVDA），逐字稿 1278 行、主題與原音相符（Jensen 不在的第一次 Earnings Call）；Whisper 輸出為簡體中文，Haiku 分析仍是繁體，可接受。
 - 新增 `scripts/transcribe_whisper.py`（本機呼叫 `colab run --gpu T4`）、`scripts/colab_whisper_job.py`（Colab 端 faster-whisper large-v3，含三個 Colab 環境修補）；`analyze.py` 加 `GOOAYE_TRANSCRIBER`／`GOOAYE_WHISPER_FALLBACK`、`analyze_via_whisper()`，gemini 通道遇 429／RESOURCE_EXHAUSTED／403／PERMISSION_DENIED／billing 自動備援。設定說明見 AGENTS.md「轉錄通道」與 `.env.example`。
 - EP678 驗證：53 分鐘音檔 T4 轉錄 616 秒、全程 685 秒、約 0.2 運算單位；漢字數 19228（Gemini 音訊版 19614），內容一致。
-- ✅ **A1（Oracle VM）colab CLI 已安裝並完成認證（2026-11-22 14:30 UTC）**：chang 帳號 `~/.local/bin/colab` 0.8.0；token 存 `~/.local/share/python_keyring/keyring_pass.cfg`（600，明文）；`PYTHON_KEYRING_BACKEND=keyrings.alt.file.PlaintextKeyring` 已加到 `~/.bashrc` 與 crontab 頂端（原 crontab 備份 `~/crontab.bak-20261122`）。以 `env -i` 模擬 cron 環境執行 `colab whoami` 可直接認證。A1 的自動備援自此生效。
+- ✅ **A1（Oracle VM）colab CLI 已安裝並完成認證（2026-11-22 14:30 UTC）**：chang 帳號 `~/.local/bin/colab` 0.8.0；token 存 `~/.local/share/python_keyring/keyring_pass.cfg`（600，明文）；`PYTHON_KEYRING_BACKEND=keyrings.alt.file.PlaintextKeyring` 已加到 `~/.bashrc` 與 crontab 頂端（原 crontab 備份 `~/crontab.bak-20261122`）。以 `env -i` 模擬 cron 環境執行 `colab whoami` 可直接認證。~~A1 的自動備援自此生效。~~（2026-12-03 更正：這次驗證用的是完整路徑，cron 下 `find_colab()` 其實找不到 colab，排程到 12-03 修復後才真正生效，見最上方段落。）
   - 雷：chang 的 `~/.local/bin/uv` 是 x86-64 二進位，在 aarch64 上 segfault；A1 上 uv 一律用 `/usr/local/bin/uv`。
   - 若 token 失效需重登：`sudo -u chang env PYTHON_KEYRING_BACKEND=keyrings.alt.file.PlaintextKeyring colab sessions`，印出授權網址後任何瀏覽器登入，把授權碼貼回同一個終端（複製貼上流程，不需 gcloud 或本機瀏覽器）。
   另：transcribe_whisper 已固定 session 名 `gooaye-<key>` 並在 finally 補 `colab stop`，本機程序被殺不會留 VM（2026-11-22 測試時曾因中止 colab run 留下一台 T4，手動關閉）。未完成前 A1 的 Whisper 備援不會生效（colab_available() 為 False 時維持原本 429 停批行為）。
