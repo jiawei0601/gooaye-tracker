@@ -45,7 +45,10 @@ def alert_failures():
     except Exception as e:  # 告警失敗不可中斷後續流程
         print(f"告警處理失敗：{e}")
     finally:
-        marker.unlink(missing_ok=True)
+        try:
+            marker.unlink(missing_ok=True)
+        except OSError as e:  # 刪不掉也不可中斷主流程（此檔已 gitignore）
+            print(f"告警標記刪除失敗：{e}")
 
 
 def main():
