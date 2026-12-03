@@ -15,7 +15,8 @@
   - 告警通道：在 A1 放一份假的 `.last_failed.json` 呼叫 `daily.alert_failures()`，實發一則測試訊息、檔案隨後被刪。
   - 每次跑完 `colab sessions` 皆無活動 VM。
 - 未在 A1 實測的部分：30 天視窗（EP718 剛好落在舊的 5 天內）與 `analyze.py` 寫 `.last_failed.json`（這次重跑沒有失敗），這兩項只有本機假資料測試與讀碼。
-- 待辦：chu-podcast-tracker 有同樣的 5 天規則與無告警問題，積壓 3 集會在下次排程（台北週四 21:05）補上，其中超過 5 天的不會推播；是否套用同一修補待使用者決定。
+- 後續（同日）：commit 7e62793 讓 `alert_failures()` 刪除告警標記失敗時不中斷主流程（Codex 審 chu 同一段時指出）。chu-podcast-tracker 已套用同一修補（該 repo 8b8f06a）並補推完成，見其 HANDOFF。
+- 待辦：`analyze.py` 的 `if "429" in str(e) ...: break` 只看原始例外、不看 Whisper 備援的例外，備援被限流時不會停批（既有邏輯，Codex 審查指出；A1 強制 Whisper 模式不走這條路）。
 
 ## Whisper 備援通道已實作（2026-11-22，Claude Code）
 
