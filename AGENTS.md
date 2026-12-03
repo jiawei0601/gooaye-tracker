@@ -31,7 +31,7 @@ analyze.py 有三種狀態，依 repo .env／檔案決定：
    - 本機備援（預設關閉，見 docs/adr/0003）：`.env` 設 `GOOAYE_LOCAL_WHISPER_DIR`（內含 `venv/`、`hf/`）後，
      Colab 通道丟任何例外時（逾時後無法確認 Colab session 已關閉者除外：不啟動本機、該集記為失敗並告警），該集改由 `scripts/local_whisper_job.py`（faster-whisper CPU int8，模型離線載入）轉錄；
      `via=whisper-local`、`analysis_source=whisper-local/<模型>+<文字模型>`；每次執行最多 `GOOAYE_LOCAL_WHISPER_MAX`（預設 2）集，
-     模型 `GOOAYE_LOCAL_WHISPER_MODEL`（預設 large-v3-turbo）、逾時 `GOOAYE_LOCAL_WHISPER_TIMEOUT`（預設 10800 秒）。
+     模型 `GOOAYE_LOCAL_WHISPER_MODEL`（預設 large-v3-turbo）、逾時 `GOOAYE_LOCAL_WHISPER_TIMEOUT`（預設 10800 秒；A1 目前設 7200，依據見 docs/adr/0003）。
      目錄不完整（缺 venv、缺 `hf/` 或離線預檢不過）即停用，原因印在 daily.log。
      走本機的集數寫 `data/analyses/.last_fallback.json`，由 daily.py 發 Telegram 通知後刪除。
    - 只測文字分析：`python scripts/analyze.py --ep EP678 --from-transcript <md>`（只印不寫）。

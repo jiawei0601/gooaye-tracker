@@ -1,5 +1,38 @@
 # HANDOFF — gooaye-tracker
 
+## Whisper 轉錄加 A1 本機備援，已部署並整集實測（2026-12-03，Claude Code）
+- 做了什麼：Colab 轉錄失敗時，同一集改在 A1 本機用 faster-whisper large-v3-turbo（CPU int8）轉錄，文字分析不變。決策見 `docs/adr/0003-colab-whisper-with-a1-local-fallback.md`（含整集實測與已知差異），設定見 AGENTS.md「轉錄通道」。commit 584157d；`run_vm.sh` 整支加非等待式鎖 `/tmp/gooaye-tracker-run.lock`。
+- 部署現況：584157d 已 push，A1 的 repo 在此版（驗證後 `git status` 為空）。備援預設關閉，A1 `.env` 已啟用。chu-podcast-tracker 已移植（本機 commit cb73383）但尚未 push、尚未部署，見其 HANDOFF。
+- A1 設定（`/home/chang/gooaye-tracker/.env`，不入版控）：
+  - `GOOAYE_LOCAL_WHISPER_DIR=/home/chang/whisper-local`。
+  - `GOOAYE_LOCAL_WHISPER_TIMEOUT=7200`（12-03 加；程式預設 10800。依據：719 集最長 EP488 為 3407 秒，主機空閒時約 55 分鐘，7200 約 2.2 倍；日後若有 90 分鐘以上集數要調大）。
+  - `.env` 備份在 repo 外：`/home/chang/fallback-verify/gooaye.env.bak-20261203`、`gooaye.env.bak-20261203b`。
+- A1 目錄（皆 chang 所有，repo 外）：
+  - `/home/chang/whisper-local`（1.8 GB，兩個追蹤器共用）：`venv/`（266 MB）、`hf/`（1.6 GB，`HF_HOME` 指向此處）、`transcribe.lock`（互斥鎖，由呼叫端行程持有）、`install.log`、`offline_test.py`、`test.log`。
+  - `/home/chang/fallback-verify`（244 KB）：驗證產出。`EP719-local-A.md`（本機版逐字稿）、`EP719-colab-refactor.md`（Colab 版）、`A-driver.log`、`A-time.txt`、`A-monitor.log`、`fv_driver.py` 等。
+  - `/home/chang/whisper-bench`（4.7 GB）：先前的效能實測，是否刪除待使用者決定。
+- `/home/chang/whisper-local` 重建方式（依 A1 實查：`install.log`、`/tmp/wb_setup.sh`、`pyvenv.cfg`、`uv pip freeze`；以 chang 身分在 A1 上做；ARM 的 uv 是 `/usr/local/bin/uv`，不要用 `~/.local/bin` 的 uv、python3.11、python3.12，那些是 x86 版會 segfault）：
+  1. `mkdir -p /home/chang/whisper-local && cd /home/chang/whisper-local`
+  2. `/usr/local/bin/uv venv --python 3.11 venv`（現有 venv 是 uv 0.13.6 建的 CPython 3.11.18 aarch64）
+  3. `/usr/local/bin/uv pip install --python venv/bin/python faster-whisper opencc-python-reimplemented`
+     現有版本：faster-whisper 1.2.1、ctranslate2 4.9.1、av 18.1.1、opencc-python-reimplemented 0.1.7、onnxruntime 1.32.0、tokenizers 0.23.3、huggingface-hub 2.5.0（共 24 個套件，`install.log` 有全表）。要完全重現可指定這些版本。
+  4. 模型快取放 `hf/`：目錄 `hf/hub/models--mobiuslabsgmbh--faster-whisper-large-v3-turbo/`，snapshot 內有 `config.json`、`model.bin`、`preprocessor_config.json`、`tokenizer.json`、`vocabulary.json`（約 1.6 GB）。**當初的下載指令未查到**；依 faster-whisper 的做法，在可連網時以 `HF_HOME=/home/chang/whisper-local/hf` 執行 `venv/bin/python -c 'from faster_whisper import WhisperModel; WhisperModel("large-v3-turbo", device="cpu", compute_type="int8")'` 應會下載同一個模型（此指令未實跑驗證）。
+  5. 驗證：現有 `offline_test.py` 是離線載入模型並轉 EP719 的 30 秒片段（讀 `/home/chang/whisper-bench/EP719.mp3`，刪 whisper-bench 前要先改路徑），以 `HF_HOME=/home/chang/whisper-local/hf HF_HUB_OFFLINE=1` 執行；`test.log` 記錄當時結果（載入 3.0 秒、轉錄 53.4 秒、峰值 1669 MB）。程式自己也有離線預檢，不通過時備援停用，原因印在 daily.log。
+- 實測（A1 整集強制備援，EP719 音檔 3037 秒，UTC 05:37–06:27，cron 等效環境，假 colab 一律非零，直接呼叫 `whisper_transcript`）：
+  - 結果：Colab 路徑丟例外 → 進本機備援 → 下載音檔 0.4 秒（49 MB）→ 轉錄完成，結束碼 0；`info` 為 channel=local、model=large-v3-turbo。
+  - 總耗時 2942 秒（49 分 02 秒），即時倍率 0.97（ADR 原以 5 分鐘片段外推為 1.14）。
+  - 峰值記憶體 4,013,728 kB（約 3.83 GiB，載入模型後 30 秒內到達），一般運轉約 1.4–1.6 GB（ADR 原以片段量到 2.5 GB，偏低）。CPU 約 175%；子行程 nice 19、`HF_HUB_OFFLINE=1`；鎖由呼叫端行程持有。
+  - 品質：標頭格式與 Colab 版一致（只有模型名不同）；簡體特有字 0 次；與 Colab large-v3 版在三個 5 分鐘視窗相似度 0.946／0.953／0.926；最後時間戳 50:30，涵蓋整集。
+  - `COLAB_BIN` 指向不存在路徑時：`find_colab()` 不檢查檔案存在，仍進入 `whisper_transcript`，丟 `FileNotFoundError` 後走本機備援，行為正確。
+  - 驗證後檢查：A1 repo `git status` 為空、仍是 584157d；沒有 `.last_fallback.json`／`.last_failed.json`；無殘留行程；真正的 `colab sessions` 無任何 session；沒有發出 Telegram。
+- 審查：當天審查 MCP（codex-bridge）故障，改用 Codex CLI 唯讀審查（`codex exec -s read-only`，提示檔含審查要求、ADR 與固定 diff）。gooaye 四輪後通過（基準 068d428）；chu 一輪通過。審查工具之後已改為本機修補版，說明在 `C:/CLAUDE/ops/13-review-tools.md`。留一項 minor 未修：以子字串比對 `colab sessions` 輸出中的 session 名稱（例如 `chu-ep44` 對 `chu-ep442`），結果偏保守，判成「無法確認已關閉」而不啟動本機備援。
+- 已知差異與未處理：
+  - 本機版分段很粗：104 個時間戳行（約 30 秒、近 200 字一行），Colab 版 1869 行短句；標點多為半形；抽到一處專有名詞差異（「旺幽家居」對「旺優家居」）。去時間戳後總字數相近（19669 對 20108），文字分析不受影響；依行切分的用途在備援集數上粒度不同。
+  - 轉錄中途整個行程被 SIGTERM／kill 時，`/tmp/gooaye-local-*` 暫存音檔（約 49 MB／集）不會清掉（清理在 `finally`，被訊號直接終止時不執行）；鎖隨行程結束釋放、不殘留子行程。TimeoutExpired 屬例外路徑，會正常清理。
+  - 備援期間 A1 其他服務受到的影響沒有量。
+- 尚未驗證：真正由 cron 觸發的排程（下一次 2026-12-05 週六 UTC 09:05）；「Colab 逾時後 stop／確認 session 關閉」路徑只有單元測試；chu 的備援尚未部署。
+- 下一步：12-05 排程後看 A1 `data/daily.log` 與 `colab sessions`，確認第一次 cron 觸發的一輪正常（含 `run_vm.sh` 的鎖不誤略過）；若走了備援，確認 Telegram 通知與 `episodes.json` 的 `via=whisper-local`。chu 部署步驟見其 HANDOFF。
+
 ## A1 排程找不到 colab、延遲集數漏推播已修（2026-12-03，Claude Code）
 - 現況：語料到 EP719，EP710–EP719 的摘要都已推到 Telegram；A1 排程照常（台北週三／六 17:05、20:05）。
 - 事故：A1 cron 的 PATH 只有 `/usr/bin:/bin`，`colab` 在 `~/.local/bin`，`find_colab()` 只查 `COLAB_BIN` 與 PATH，所以 11-25 起 EP717、EP718、EP719 每次排程都印「找不到 colab CLI」（daily.log 共 12 次），沒有任何告警，使用者一週後才發現。11-22 的驗證是用完整路徑跑 `colab whoami`，沒測到 `shutil.which`。
