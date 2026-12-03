@@ -16336,6 +16336,12 @@
   "market": "TW",
   "timeline": [
    {
+    "ep": "EP718",
+    "date": "2026-11-28",
+    "stance": "觀察",
+    "argument": "長期基本面一直不錯，但近期股價形態難看，暫不進場，待觀察後再做決定。"
+   },
+   {
     "ep": "EP700",
     "date": "2026-09-26",
     "stance": "中性",
@@ -16474,9 +16480,9 @@
     "argument": "電源供應器，PS5/Xbox概念股。"
    }
   ],
-  "mentions": 23,
-  "latest_stance": "中性",
-  "latest_date": "2026-09-26"
+  "mentions": 24,
+  "latest_stance": "觀察",
+  "latest_date": "2026-11-28"
  },
  "6531": {
   "name": "普瑞",
@@ -31981,6 +31987,21 @@
   "mentions": 1,
   "latest_stance": "已出場",
   "latest_date": "2026-11-21"
+ },
+ "光通電力": {
+  "name": "光通電力",
+  "market": "TW",
+  "timeline": [
+   {
+    "ep": "EP718",
+    "date": "2026-11-28",
+    "stance": "觀察",
+    "argument": "若為CPU相關裝置需小心，市場已出現謠言；若訂單鬆動能補齊則值得買，否則需重新調降預期報酬。"
+   }
+  ],
+  "mentions": 1,
+  "latest_stance": "觀察",
+  "latest_date": "2026-11-28"
  },
  "2936": {
   "name": "范德永業",
