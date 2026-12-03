@@ -275,7 +275,7 @@ def text_llm(prompt):
     return gemini_text(prompt), f"{MODEL}-text"
 
 
-def analyze_text_only(key, ep, transcript_text):
+def analyze_text_only(key, ep, transcript_text, source="whisper-colab/large-v3"):
     """逐字稿純文字 → 文字模型分析（見 TEXT_MODEL），回傳補齊欄位的 dict（不寫檔）。"""
     from analyze_text import EXTRA_RULE, text_prompt
     prompt = f"{text_prompt(key, ep)}{EXTRA_RULE}\n\n=== 逐字稿全文 ===\n{transcript_text}"
@@ -284,19 +284,23 @@ def analyze_text_only(key, ep, transcript_text):
     result.pop("transcript", None)
     result.update(ep_key=key, title=ep["title"], pubdate=ep["pubdate"],
                   duration_s=ep["duration_s"],
-                  analysis_source=f"whisper-colab/large-v3+{used}")
+                  analysis_source=f"{source}+{used}")
     return result
 
 
-def analyze_via_whisper(key, ep):
-    """Whisper 備援：Colab 轉錄 → 存逐字稿 md → 文字分析 → 存分析 JSON。不需下載音檔。"""
+def analyze_via_whisper(key, ep, info=None):
+    """Whisper 備援：Colab 轉錄（失敗時改本機）→ 存逐字稿 md → 文字分析 → 存分析 JSON。
+    info（選用 dict）會被填入實際通道，見 transcribe_whisper.whisper_transcript。"""
     from transcribe_whisper import transcript_to_text, whisper_transcript
+    info = info if info is not None else {}
     print(f"{key}: Colab Whisper 轉錄中（約 10-15 分鐘）...", flush=True)
-    md = whisper_transcript(key, ep["audio_url"])
+    md = whisper_transcript(key, ep["audio_url"], downloader=download, info=info)
     TRANSCRIPTS.mkdir(exist_ok=True)
     (TRANSCRIPTS / f"{key}.md").write_text(md, encoding="utf-8")
     print(f"{key}: 文字分析中（{TEXT_MODEL}）...", flush=True)
-    result = analyze_text_only(key, ep, transcript_to_text(md))
+    source = (f"whisper-local/{info['model']}" if info.get("channel") == "local"
+              else "whisper-colab/large-v3")
+    result = analyze_text_only(key, ep, transcript_to_text(md), source)
     (ANALYSES / f"{key}.json").write_text(
         json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{key}: ✅ (whisper) {len(result.get('tickers', []))} 檔標的、"
@@ -305,11 +309,20 @@ def analyze_via_whisper(key, ep):
 
 
 def colab_available():
+    """Whisper 通道是否可用：colab CLI 或本機備援任一可用。"""
     try:
-        from transcribe_whisper import find_colab
-        return bool(find_colab())
+        from transcribe_whisper import find_colab, local_available
+        return bool(find_colab()) or local_available()
     except Exception:
         return False
+
+
+def whisper_via(key, info, default, fallback):
+    """走本機時把 Colab 失敗原因記入 fallback 並回傳 whisper-local，否則回傳 default。"""
+    if info.get("channel") != "local":
+        return default
+    fallback[key] = info.get("colab_error", "")[:200]
+    return "whisper-local"
 
 
 def main():
@@ -359,11 +372,13 @@ def main():
 
     processed = []
     failed = {}
+    fallback = {}  # 走本機轉錄成功的集數 → Colab 失敗原因，給 daily.py 通知
     for i, key in enumerate(todo):
         try:
             if TRANSCRIBER == "whisper":
-                analyze_via_whisper(key, eps[key])
-                eps[key]["via"] = "whisper"
+                info = {}
+                analyze_via_whisper(key, eps[key], info)
+                eps[key]["via"] = whisper_via(key, info, "whisper", fallback)
             else:
                 analyze_one(client, key, eps[key])
             eps[key]["status"] = "done"
@@ -376,9 +391,10 @@ def main():
                     and any(m in str(e) for m in FALLBACK_ERRORS)):
                 print(f"{key}: 改走 Whisper 備援通道", flush=True)
                 try:
-                    analyze_via_whisper(key, eps[key])
+                    info = {}
+                    analyze_via_whisper(key, eps[key], info)
                     eps[key]["status"] = "done"
-                    eps[key]["via"] = "whisper-fallback"
+                    eps[key]["via"] = whisper_via(key, info, "whisper-fallback", fallback)
                     save_episodes(eps)
                     processed.append(key)
                     del failed[key]
@@ -400,6 +416,11 @@ def main():
     marker = ANALYSES / ".last_failed.json"
     if failed:
         marker.write_text(json.dumps(failed, ensure_ascii=False), encoding="utf-8")
+    else:
+        marker.unlink(missing_ok=True)
+    marker = ANALYSES / ".last_fallback.json"
+    if fallback:
+        marker.write_text(json.dumps(fallback, ensure_ascii=False), encoding="utf-8")
     else:
         marker.unlink(missing_ok=True)
     return 0
