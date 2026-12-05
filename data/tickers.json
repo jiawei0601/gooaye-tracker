@@ -2851,6 +2851,12 @@
   "market": "TW",
   "timeline": [
    {
+    "ep": "EP720",
+    "date": "2026-12-05",
+    "stance": "看多",
+    "argument": "主持人長期推薦的核心配置，認為拉長看多數主題型、主動型ETF都打不贏0050。"
+   },
+   {
     "ep": "EP719",
     "date": "2026-12-02",
     "stance": "看多",
@@ -3259,9 +3265,9 @@
     "argument": "適合指數投資者，成交量較大，長期報酬優於0056。"
    }
   ],
-  "mentions": 68,
+  "mentions": 69,
   "latest_stance": "看多",
-  "latest_date": "2026-12-02"
+  "latest_date": "2026-12-05"
  },
  "SPY": {
   "name": "SPDR S&P 500 ETF",
@@ -12691,6 +12697,12 @@
   "market": "US",
   "timeline": [
    {
+    "ep": "EP720",
+    "date": "2026-12-05",
+    "stance": "已出場",
+    "argument": "曾買過，股價跌到快爆掉時早已停損認輸，用來說明軟體股下跌很可怕。"
+   },
+   {
     "ep": "EP189",
     "date": "2021-11-03",
     "stance": "已出場",
@@ -12727,9 +12739,9 @@
     "argument": "遠距醫療公司，等待股價突破後才買進。"
    }
   ],
-  "mentions": 6,
+  "mentions": 7,
   "latest_stance": "已出場",
-  "latest_date": "2021-11-03"
+  "latest_date": "2026-12-05"
  },
  "MSFT": {
   "name": "微軟",
@@ -31258,6 +31270,12 @@
   "market": "private",
   "timeline": [
    {
+    "ep": "EP720",
+    "date": "2026-12-05",
+    "stance": "觀察",
+    "argument": "提到其股價破發後一路創高，是資金流入軟體的指標案例，但一旦修正估計會很恐怖。"
+   },
+   {
     "ep": "EP670",
     "date": "2026-06-13",
     "stance": "觀察",
@@ -31270,9 +31288,9 @@
     "argument": "獲利證明AI模型公司可行，推翻AI泡沫論，預示AI硬體投資將增加。"
    }
   ],
-  "mentions": 2,
+  "mentions": 3,
   "latest_stance": "觀察",
-  "latest_date": "2026-06-13"
+  "latest_date": "2026-12-05"
  },
  "XAI": {
   "name": "xAI",
@@ -32053,6 +32071,21 @@
   "mentions": 1,
   "latest_stance": "觀察",
   "latest_date": "2020-09-19"
+ },
+ "XYZ": {
+  "name": "Block（原Square）",
+  "market": "US",
+  "timeline": [
+   {
+    "ep": "EP720",
+    "date": "2026-12-05",
+    "stance": "觀察",
+    "argument": "作為軟體股下跌無支撐的例子，提到其股價一路殺到幾乎無底，警示軟體股風險。"
+   }
+  ],
+  "mentions": 1,
+  "latest_stance": "觀察",
+  "latest_date": "2026-12-05"
  },
  "WCLD": {
   "name": "WisdomTree Cloud Computing ETF",

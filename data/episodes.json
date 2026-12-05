@@ -6282,9 +6282,18 @@
   "title": "EP719 | garmin run 21k 02:08:28",
   "pubdate": "2026-12-02",
   "duration_s": 3037,
-  "audio_url": "https://rss.soundon.fm/rssf/954689a5-3096-43a4-a80b-7810b219cef3/feedurl/e195a355-fec5-4ef8-a96d-f959a6277d93/rssFileVip.mp3?timestamp=1796195990542",
+  "audio_url": "https://rss.soundon.fm/rssf/954689a5-3096-43a4-a80b-7810b219cef3/feedurl/e195a355-fec5-4ef8-a96d-f959a6277d93/rssFileVip.mp3?timestamp=1796281618876",
   "guid": "e195a355-fec5-4ef8-a96d-f959a6277d93",
   "status": "done",
   "via": "whisper"
+ },
+ "EP720": {
+  "title": "EP720 | 🌰",
+  "pubdate": "2026-12-05",
+  "duration_s": 3049,
+  "audio_url": "https://rss.soundon.fm/rssf/954689a5-3096-43a4-a80b-7810b219cef3/feedurl/34ad139f-8903-488a-9555-bc258aa8d6d6/rssFileVip.mp3?timestamp=1796458296637",
+  "guid": "34ad139f-8903-488a-9555-bc258aa8d6d6",
+  "status": "done",
+  "via": "whisper-local"
  }
 }
