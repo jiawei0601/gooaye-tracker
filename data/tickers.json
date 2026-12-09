@@ -19282,6 +19282,12 @@
   "market": "TW",
   "timeline": [
    {
+    "ep": "EP721",
+    "date": "2026-12-09",
+    "stance": "觀察",
+    "argument": "主持人認為現金流穩健的大型 ODM 在供應鏈整理中可能脫穎而出，但需實際觀察後續表現。"
+   },
+   {
     "ep": "EP645",
     "date": "2026-03-18",
     "stance": "看多",
@@ -19408,9 +19414,9 @@
     "argument": "組裝廠表現平平庸庸。"
    }
   ],
-  "mentions": 21,
-  "latest_stance": "看多",
-  "latest_date": "2026-03-18"
+  "mentions": 22,
+  "latest_stance": "觀察",
+  "latest_date": "2026-12-09"
  },
  "2324": {
   "name": "仁寶",
@@ -20410,6 +20416,12 @@
   "market": "TW",
   "timeline": [
    {
+    "ep": "EP721",
+    "date": "2026-12-09",
+    "stance": "觀察",
+    "argument": "被彭博記者追查到出現於中國伺服器相關需求中，需關注美國調查是否影響其出貨與營運。"
+   },
+   {
     "ep": "EP503",
     "date": "2024-11-06",
     "stance": "看多",
@@ -20494,9 +20506,9 @@
     "argument": "電競概念股，純度較高，但炒不太起來。"
    }
   ],
-  "mentions": 14,
-  "latest_stance": "看多",
-  "latest_date": "2024-11-06"
+  "mentions": 15,
+  "latest_stance": "觀察",
+  "latest_date": "2026-12-09"
  },
  "2618": {
   "name": "長榮航",

@@ -76,6 +76,12 @@
  "資安": {
   "timeline": [
    {
+    "ep": "EP721",
+    "date": "2026-12-09",
+    "stance": "觀察",
+    "view": "美國資安股已位於相對昂貴區，台灣相關類股被題材快速拉抬，數字常被喊過高，屬於炒作性質。"
+   },
+   {
     "ep": "EP720",
     "date": "2026-12-05",
     "stance": "看多",
@@ -154,9 +160,9 @@
     "view": "持續看好資安類股，因SolarWinds攻擊事件帶動需求，零信任網路是長期趨勢。"
    }
   ],
-  "mentions": 13,
-  "latest_stance": "看多",
-  "latest_date": "2026-12-05"
+  "mentions": 14,
+  "latest_stance": "觀察",
+  "latest_date": "2026-12-09"
  },
  "電動車": {
   "timeline": [
@@ -8523,6 +8529,12 @@
  "工業電腦": {
   "timeline": [
    {
+    "ep": "EP721",
+    "date": "2026-12-09",
+    "stance": "觀察",
+    "view": "IPC 近期動作與資安題材有關聯的說法待確認，但主要受零組件缺料與漲價影響，小廠較易受害，供應鏈反轉時成績才會改善。"
+   },
+   {
     "ep": "EP449",
     "date": "2024-05-01",
     "stance": "看多",
@@ -8619,9 +8631,9 @@
     "view": "受惠於疫後實體經濟復甦，POS機與Kiosk需求強勁，估值相對偏低。"
    }
   ],
-  "mentions": 16,
-  "latest_stance": "看多",
-  "latest_date": "2024-05-01"
+  "mentions": 17,
+  "latest_stance": "觀察",
+  "latest_date": "2026-12-09"
  },
  "雲端/資料中心": {
   "timeline": [
@@ -13195,6 +13207,12 @@
  "AI伺服器": {
   "timeline": [
    {
+    "ep": "EP721",
+    "date": "2026-12-09",
+    "stance": "中性",
+    "view": "主流 AI 題材仍在軟條，主持人持有的 AI 硬體被套但不攤平，等待供應鏈調查明朗後再評估。"
+   },
+   {
     "ep": "EP718",
     "date": "2026-11-28",
     "stance": "看空",
@@ -14095,9 +14113,9 @@
     "view": "資料中心與AI伺服器資本支出不擔心，2023年為AI元年，成長動能明確。"
    }
   ],
-  "mentions": 150,
-  "latest_stance": "看空",
-  "latest_date": "2026-11-28"
+  "mentions": 151,
+  "latest_stance": "中性",
+  "latest_date": "2026-12-09"
  },
  "搜尋引擎": {
   "timeline": [
@@ -16137,15 +16155,21 @@
  "ODM/OEM": {
   "timeline": [
    {
+    "ep": "EP721",
+    "date": "2026-12-09",
+    "stance": "觀察",
+    "view": "美國調查可能外溢影響出貨與金流，風險取決於客戶類型（科技巨頭較抗壓，Neo Cloud 較危險）與庫存狀況。"
+   },
+   {
     "ep": "EP423",
     "date": "2024-01-31",
     "stance": "觀察",
     "view": "AI伺服器單價高帶動營收，但長期競爭加劇將壓縮毛利與估值，目前P/E 10-15倍為合理區間。"
    }
   ],
-  "mentions": 1,
+  "mentions": 2,
   "latest_stance": "觀察",
-  "latest_date": "2024-01-31"
+  "latest_date": "2026-12-09"
  },
  "氣動元件": {
   "timeline": [
@@ -21700,6 +21724,12 @@
  "衛星": {
   "timeline": [
    {
+    "ep": "EP721",
+    "date": "2026-12-09",
+    "stance": "觀察",
+    "view": "市場喊出的數字超出合理假設（如 Starship 發射頻率與太空衛星瓦數），但產業形態好，長期仍有價值。"
+   },
+   {
     "ep": "EP720",
     "date": "2026-12-05",
     "stance": "看多",
@@ -21730,9 +21760,9 @@
     "view": "近期盤勢中相對強勢，是他認為抓得不錯的增量族群，但也承認相對強並不足以避免整體下跌。"
    }
   ],
-  "mentions": 5,
-  "latest_stance": "看多",
-  "latest_date": "2026-12-05"
+  "mentions": 6,
+  "latest_stance": "觀察",
+  "latest_date": "2026-12-09"
  },
  "消費必需品": {
   "timeline": [
@@ -21837,6 +21867,32 @@
   "mentions": 1,
   "latest_stance": "中性",
   "latest_date": "2026-12-05"
+ },
+ "防禦型消費股": {
+  "timeline": [
+   {
+    "ep": "EP721",
+    "date": "2026-12-09",
+    "stance": "中性",
+    "view": "資金暫時停泊於營收獲利穩定、不受 AI 影響的消費型股票，作為過渡性配置。"
+   }
+  ],
+  "mentions": 1,
+  "latest_stance": "中性",
+  "latest_date": "2026-12-09"
+ },
+ "非AI高估值題材股": {
+  "timeline": [
+   {
+    "ep": "EP721",
+    "date": "2026-12-09",
+    "stance": "看空",
+    "view": "認同 Michael Burry 放空被過度炒作的非 AI 股，認為這是合理的空單配對。"
+   }
+  ],
+  "mentions": 1,
+  "latest_stance": "看空",
+  "latest_date": "2026-12-09"
  },
  "人造肉": {
   "timeline": [
