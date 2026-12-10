@@ -111,8 +111,14 @@ def _session_closed(colab, session, env) -> bool:
     return r.returncode == 0 and session not in r.stdout
 
 
+def _strip_preamble(out: str) -> str:
+    """丟掉第一個 "# " 標頭行之前的輸出（例如 colab CLI 的版本更新提示印在 stdout）。"""
+    m = re.search(r"^# ", out, re.M)
+    return out[m.start():] if m else out
+
+
 def _checked_output(r, what: str) -> str:
-    out = r.stdout
+    out = _strip_preamble(r.stdout)
     n_ts = len(_TS_LINE.findall(out))
     if r.returncode != 0 or not out.startswith("# ") or n_ts < 20:
         tail = "\n".join(r.stderr.strip().splitlines()[-5:])
