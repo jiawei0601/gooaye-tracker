@@ -6300,9 +6300,18 @@
   "title": "EP721 | 🌵",
   "pubdate": "2026-12-09",
   "duration_s": 3066,
-  "audio_url": "https://rss.soundon.fm/rssf/954689a5-3096-43a4-a80b-7810b219cef3/feedurl/840da0e7-17d5-4437-a7f4-fbd900c181a7/rssFileVip.mp3?timestamp=1796802268869",
+  "audio_url": "https://rss.soundon.fm/rssf/954689a5-3096-43a4-a80b-7810b219cef3/feedurl/840da0e7-17d5-4437-a7f4-fbd900c181a7/rssFileVip.mp3?timestamp=1796886282013",
   "guid": "840da0e7-17d5-4437-a7f4-fbd900c181a7",
   "status": "done",
   "via": "whisper-local"
+ },
+ "EP722": {
+  "title": "EP722 | 🦦",
+  "pubdate": "2026-12-12",
+  "duration_s": 3093,
+  "audio_url": "https://rss.soundon.fm/rssf/954689a5-3096-43a4-a80b-7810b219cef3/feedurl/8787d9d0-f781-4f17-8260-a4db2c62a89f/rssFileVip.mp3?timestamp=1797059299891",
+  "guid": "8787d9d0-f781-4f17-8260-a4db2c62a89f",
+  "status": "done",
+  "via": "whisper"
  }
 }

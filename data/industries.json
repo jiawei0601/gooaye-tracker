@@ -1370,6 +1370,12 @@
  "半導體": {
   "timeline": [
    {
+    "ep": "EP722",
+    "date": "2026-12-12",
+    "stance": "中性",
+    "view": "晶片、封裝等上游目前未見明顯調整，NVIDIA 東南亞算力轉租賃需重新估算財務。"
+   },
+   {
     "ep": "EP719",
     "date": "2026-12-02",
     "stance": "觀察",
@@ -2714,9 +2720,9 @@
     "view": "台積電赴美設廠是政治妥協，但先進製程仍留在台灣，矽盾短期無虞。"
    }
   ],
-  "mentions": 224,
-  "latest_stance": "觀察",
-  "latest_date": "2026-12-02"
+  "mentions": 225,
+  "latest_stance": "中性",
+  "latest_date": "2026-12-12"
  },
  "加密貨幣": {
   "timeline": [
@@ -4828,6 +4834,12 @@
  "記憶體": {
   "timeline": [
    {
+    "ep": "EP722",
+    "date": "2026-12-12",
+    "stance": "觀察",
+    "view": "AI採購中記憶體占比超過三成、毛利達八九十%不可持續，是此波修正的重要原因之一。"
+   },
+   {
     "ep": "EP718",
     "date": "2026-11-28",
     "stance": "看空",
@@ -5530,9 +5542,9 @@
     "view": "報價上漲帶動股價噴出，但主持人未明確表態。"
    }
   ],
-  "mentions": 117,
-  "latest_stance": "看空",
-  "latest_date": "2026-11-28"
+  "mentions": 118,
+  "latest_stance": "觀察",
+  "latest_date": "2026-12-12"
  },
  "廣告科技": {
   "timeline": [
@@ -13207,6 +13219,12 @@
  "AI伺服器": {
   "timeline": [
    {
+    "ep": "EP722",
+    "date": "2026-12-12",
+    "stance": "中性",
+    "view": "Nscale 融資問題衝擊伺服器與散熱供應鏈短線股價，但巨頭可承接資源，長期中性。"
+   },
+   {
     "ep": "EP721",
     "date": "2026-12-09",
     "stance": "中性",
@@ -14113,9 +14131,9 @@
     "view": "資料中心與AI伺服器資本支出不擔心，2023年為AI元年，成長動能明確。"
    }
   ],
-  "mentions": 151,
+  "mentions": 152,
   "latest_stance": "中性",
-  "latest_date": "2026-12-09"
+  "latest_date": "2026-12-12"
  },
  "搜尋引擎": {
   "timeline": [
@@ -21893,6 +21911,32 @@
   "mentions": 1,
   "latest_stance": "看空",
   "latest_date": "2026-12-09"
+ },
+ "Neo Cloud": {
+  "timeline": [
+   {
+    "ep": "EP722",
+    "date": "2026-12-12",
+    "stance": "觀察",
+    "view": "高利率與融資困難使部分業者可能倒閉或出售，短期衝擊大，但對巨頭可能是利多。"
+   }
+  ],
+  "mentions": 1,
+  "latest_stance": "觀察",
+  "latest_date": "2026-12-12"
+ },
+ "AI零組件": {
+  "timeline": [
+   {
+    "ep": "EP722",
+    "date": "2026-12-12",
+    "stance": "觀察",
+    "view": "CSP與零件端出現下修訊號，零件股已跌至便宜位置，需要警覺但不至於腰斬。"
+   }
+  ],
+  "mentions": 1,
+  "latest_stance": "觀察",
+  "latest_date": "2026-12-12"
  },
  "人造肉": {
   "timeline": [

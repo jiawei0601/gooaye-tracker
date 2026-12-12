@@ -10300,6 +10300,12 @@
   "market": "US",
   "timeline": [
    {
+    "ep": "EP722",
+    "date": "2026-12-12",
+    "stance": "中性",
+    "argument": "東南亞生意改為只租不賣，約占算力20%，影響毛利率與估值需重新計算，但整體影響有限。"
+   },
+   {
     "ep": "EP719",
     "date": "2026-12-02",
     "stance": "觀察",
@@ -12064,9 +12070,9 @@
     "argument": "護城河寬、體質強，是股災時值得加碼的科技龍頭。"
    }
   ],
-  "mentions": 294,
-  "latest_stance": "觀察",
-  "latest_date": "2026-12-02"
+  "mentions": 295,
+  "latest_stance": "中性",
+  "latest_date": "2026-12-12"
  },
  "SPCE": {
   "name": "Virgin Galactic",
@@ -14941,6 +14947,12 @@
   "market": "US",
   "timeline": [
    {
+    "ep": "EP722",
+    "date": "2026-12-12",
+    "stance": "觀察",
+    "argument": "基於道德與資安考量保持提防，並非投資判斷。"
+   },
+   {
     "ep": "EP710",
     "date": "2026-10-31",
     "stance": "觀察",
@@ -15211,9 +15223,9 @@
     "argument": "下跌時可考慮撿的標的之一。"
    }
   ],
-  "mentions": 45,
+  "mentions": 46,
   "latest_stance": "觀察",
-  "latest_date": "2026-10-31"
+  "latest_date": "2026-12-12"
  },
  "BIDU": {
   "name": "百度",
@@ -15586,15 +15598,21 @@
   "market": "US",
   "timeline": [
    {
+    "ep": "EP722",
+    "date": "2026-12-12",
+    "stance": "觀察",
+    "argument": "Nscale 相關設備供應商，事件後股價受影響。"
+   },
+   {
     "ep": "EP128",
     "date": "2021-04-03",
     "stance": "觀察",
     "argument": "拜登基建計畫將帶動重型機械需求，但股性較慢。"
    }
   ],
-  "mentions": 1,
+  "mentions": 2,
   "latest_stance": "觀察",
-  "latest_date": "2021-04-03"
+  "latest_date": "2026-12-12"
  },
  "GE": {
   "name": "奇異電器",
@@ -21367,6 +21385,12 @@
   "market": "US",
   "timeline": [
    {
+    "ep": "EP722",
+    "date": "2026-12-12",
+    "stance": "觀察",
+    "argument": "Nscale 伺服器採購來自Dell，Nscale 事件後股價下跌，供應鏈受影響。"
+   },
+   {
     "ep": "EP666",
     "date": "2026-05-30",
     "stance": "看多",
@@ -21439,9 +21463,9 @@
     "argument": "與HPQ類似，財報後股價上漲，但基本面保守看法仍存。"
    }
   ],
-  "mentions": 12,
-  "latest_stance": "看多",
-  "latest_date": "2026-05-30"
+  "mentions": 13,
+  "latest_stance": "觀察",
+  "latest_date": "2026-12-12"
  },
  "CTRU": {
   "name": "ARK Transparency ETF",
@@ -22729,6 +22753,12 @@
   "market": "US",
   "timeline": [
    {
+    "ep": "EP722",
+    "date": "2026-12-12",
+    "stance": "觀察",
+    "argument": "財報優於預期，但股價已盤整半年，基本面不一定立刻帶來報酬。"
+   },
+   {
     "ep": "EP709",
     "date": "2026-10-28",
     "stance": "持有中",
@@ -23227,9 +23257,9 @@
     "argument": "5G射頻元件股，主持人布局約一個月，已賺10-20%。"
    }
   ],
-  "mentions": 83,
-  "latest_stance": "持有中",
-  "latest_date": "2026-10-28"
+  "mentions": 84,
+  "latest_stance": "觀察",
+  "latest_date": "2026-12-12"
  },
  "3491": {
   "name": "昇達科",
@@ -27163,6 +27193,12 @@
   "market": "US",
   "timeline": [
    {
+    "ep": "EP722",
+    "date": "2026-12-12",
+    "stance": "觀察",
+    "argument": "Nscale 散熱供應商，事件後股價下跌，屬於受衝擊的供應鏈。"
+   },
+   {
     "ep": "EP505",
     "date": "2024-11-13",
     "stance": "已出場",
@@ -27211,9 +27247,9 @@
     "argument": "海外散熱龍頭，在水冷時代是最大受惠者之一，已取得驗證。"
    }
   ],
-  "mentions": 8,
-  "latest_stance": "已出場",
-  "latest_date": "2024-11-13"
+  "mentions": 9,
+  "latest_stance": "觀察",
+  "latest_date": "2026-12-12"
  },
  "8996": {
   "name": "高力",
@@ -29278,6 +29314,12 @@
   "market": "US",
   "timeline": [
    {
+    "ep": "EP722",
+    "date": "2026-12-12",
+    "stance": "觀察",
+    "argument": "被視為NVIDIA的親兒子Neo Cloud，若租賃模式需由其承接，會影響營運與估值。"
+   },
+   {
     "ep": "EP563",
     "date": "2025-06-04",
     "stance": "觀察",
@@ -29290,9 +29332,9 @@
     "argument": "營收暴增但虧損持續擴大，且抵押 GPU 借款將面臨嚴重的硬體折舊與財務壓力。"
    }
   ],
-  "mentions": 2,
+  "mentions": 3,
   "latest_stance": "觀察",
-  "latest_date": "2025-06-04"
+  "latest_date": "2026-12-12"
  },
  "2481": {
   "name": "強茂",

@@ -1,0 +1,102 @@
+{
+ "summary": "本集謝孟恭先談近期大盤急跌後的心態調整，表示自己仍傾向站在多方、少做空，認為AI技術可能隨時再推升市場，持有的多單規模則會縮小。總經面，他認為AI採購中記憶體占比過高、融資成本與報酬率受質疑，加上美國政黨輪替後可能監管資料中心，是此波修正的主因；黃仁勳的黃金之亂只是催化劑。供應鏈方面，Neo Cloud 業者 Nscale 融資出現問題，他判斷短期衝擊大，但對巨頭可能是利多，並認為CSP砍單主要反映零元件端的庫存調整。NVIDIA 東南亞算力改為只租不賣，影響約20%算力，對毛利與估值需重新計算。展望下週，他期待 Fed 推出短債購買（RMP）釋出流動性信號，帶動市場反彈。Q&A 另涵蓋跑步、家庭與投資心態等話題。",
+ "topics": [
+  "大盤修正期的心態管理與持股部位調整",
+  "AI 採購中記憶體占比與資本支出循環",
+  "美國政黨輪替與資料中心監管對GDP的影響",
+  "Nscale 等 Neo Cloud 融資問題與供應鏈衝擊",
+  "NVIDIA 東南亞算力改租賃模式與毛利率影響",
+  "CSP 砍單與零元件庫存調整訊號",
+  "Fed RMP 流動性與下週反彈期待",
+  "AI Agent、MUSE 使用心得與資安提醒"
+ ],
+ "market_view": "短線承壓、需要時間修復，但仍傾向站多方、少做空，期待 Fed 流動性信號帶動反彈。",
+ "industries": [
+  {
+   "name": "記憶體",
+   "stance": "觀察",
+   "view": "AI採購中記憶體占比超過三成、毛利達八九十%不可持續，是此波修正的重要原因之一。"
+  },
+  {
+   "name": "AI伺服器",
+   "stance": "中性",
+   "view": "Nscale 融資問題衝擊伺服器與散熱供應鏈短線股價，但巨頭可承接資源，長期中性。"
+  },
+  {
+   "name": "Neo Cloud",
+   "stance": "觀察",
+   "view": "高利率與融資困難使部分業者可能倒閉或出售，短期衝擊大，但對巨頭可能是利多。"
+  },
+  {
+   "name": "AI零組件",
+   "stance": "觀察",
+   "view": "CSP與零件端出現下修訊號，零件股已跌至便宜位置，需要警覺但不至於腰斬。"
+  },
+  {
+   "name": "半導體",
+   "stance": "中性",
+   "view": "晶片、封裝等上游目前未見明顯調整，NVIDIA 東南亞算力轉租賃需重新估算財務。"
+  }
+ ],
+ "tickers": [
+  {
+   "symbol": "NVDA",
+   "name": "NVIDIA",
+   "market": "US",
+   "stance": "中性",
+   "argument": "東南亞生意改為只租不賣，約占算力20%，影響毛利率與估值需重新計算，但整體影響有限。"
+  },
+  {
+   "symbol": "AVGO",
+   "name": "Broadcom",
+   "market": "US",
+   "stance": "觀察",
+   "argument": "財報優於預期，但股價已盤整半年，基本面不一定立刻帶來報酬。"
+  },
+  {
+   "symbol": "CRWV",
+   "name": "CoreWeave",
+   "market": "US",
+   "stance": "觀察",
+   "argument": "被視為NVIDIA的親兒子Neo Cloud，若租賃模式需由其承接，會影響營運與估值。"
+  },
+  {
+   "symbol": "DELL",
+   "name": "Dell",
+   "market": "US",
+   "stance": "觀察",
+   "argument": "Nscale 伺服器採購來自Dell，Nscale 事件後股價下跌，供應鏈受影響。"
+  },
+  {
+   "symbol": "VRT",
+   "name": "Vertiv",
+   "market": "US",
+   "stance": "觀察",
+   "argument": "Nscale 散熱供應商，事件後股價下跌，屬於受衝擊的供應鏈。"
+  },
+  {
+   "symbol": "CAT",
+   "name": "Caterpillar",
+   "market": "US",
+   "stance": "觀察",
+   "argument": "Nscale 相關設備供應商，事件後股價受影響。"
+  },
+  {
+   "symbol": "META",
+   "name": "Meta",
+   "market": "US",
+   "stance": "觀察",
+   "argument": "基於道德與資安考量保持提防，並非投資判斷。"
+  }
+ ],
+ "quotes": [
+  "壓力是真的，支撐是假的，壓力是真的，這段話大家揣摩一下。",
+  "AI Agent 授權要一步一步、最小可行性地開放，不要一開始把所有權限都給它，以防釣魚提示藏在白底白字中被機器人讀取。",
+  "錢是要流動的，賺到就是要花、要捐，錢如果都扣著死守著，你不會更有錢。"
+ ],
+ "ep_key": "EP722",
+ "title": "EP722 | 🦦",
+ "pubdate": "2026-12-12",
+ "duration_s": 3093,
+ "analysis_source": "whisper-colab/large-v3+claude-haiku-5-5"
+}
