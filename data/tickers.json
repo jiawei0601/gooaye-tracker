@@ -2851,6 +2851,12 @@
   "market": "TW",
   "timeline": [
    {
+    "ep": "EP723",
+    "date": "2026-12-16",
+    "stance": "持有中",
+    "argument": "主持人以指數為核心，下跌時持續買進0050，認為是保守中帶激進的做法。"
+   },
+   {
     "ep": "EP720",
     "date": "2026-12-05",
     "stance": "看多",
@@ -3265,9 +3271,9 @@
     "argument": "適合指數投資者，成交量較大，長期報酬優於0056。"
    }
   ],
-  "mentions": 69,
-  "latest_stance": "看多",
-  "latest_date": "2026-12-05"
+  "mentions": 70,
+  "latest_stance": "持有中",
+  "latest_date": "2026-12-16"
  },
  "SPY": {
   "name": "SPDR S&P 500 ETF",
@@ -4107,6 +4113,12 @@
   "name": "台積電",
   "market": "TW",
   "timeline": [
+   {
+    "ep": "EP723",
+    "date": "2026-12-16",
+    "stance": "中性",
+    "argument": "作為做鏟子的代表，產能仍OK，但市場已大量反映，短期上檔需要催化。"
+   },
    {
     "ep": "EP719",
     "date": "2026-12-02",
@@ -5938,9 +5950,9 @@
     "argument": "主持人僅提及台積電在大跌中下跌，未表態看法。"
    }
   ],
-  "mentions": 305,
-  "latest_stance": "觀察",
-  "latest_date": "2026-12-02"
+  "mentions": 306,
+  "latest_stance": "中性",
+  "latest_date": "2026-12-16"
  },
  "3443": {
   "name": "創意電子",
@@ -12316,6 +12328,12 @@
   "market": "US",
   "timeline": [
    {
+    "ep": "EP723",
+    "date": "2026-12-16",
+    "stance": "看多",
+    "argument": "推動開源模型是成本結構調整的正確做法，在產業面應該會贏。"
+   },
+   {
     "ep": "EP710",
     "date": "2026-10-31",
     "stance": "觀察",
@@ -12604,9 +12622,9 @@
     "argument": "網路電商與快遞到家，理論上應受惠於疫情，但股價仍隨大盤下跌。"
    }
   ],
-  "mentions": 48,
-  "latest_stance": "觀察",
-  "latest_date": "2026-10-31"
+  "mentions": 49,
+  "latest_stance": "看多",
+  "latest_date": "2026-12-16"
  },
  "VZ": {
   "name": "Verizon",
@@ -27844,6 +27862,12 @@
   "market": "US",
   "timeline": [
    {
+    "ep": "EP723",
+    "date": "2026-12-16",
+    "stance": "觀察",
+    "argument": "RPO 高度依賴 OpenAI，且 CDS 反映債務風險，若 OpenAI 縮手會牽動整個骨牌。"
+   },
+   {
     "ep": "EP716",
     "date": "2026-11-21",
     "stance": "觀察",
@@ -27904,9 +27928,9 @@
     "argument": "在TikTok收購案中可能獲利，但主持人未明確表態多空。"
    }
   ],
-  "mentions": 10,
+  "mentions": 11,
   "latest_stance": "觀察",
-  "latest_date": "2026-11-21"
+  "latest_date": "2026-12-16"
  },
  "6838": {
   "name": "微創軟體",
@@ -29257,6 +29281,12 @@
   "market": "TW",
   "timeline": [
    {
+    "ep": "EP723",
+    "date": "2026-12-16",
+    "stance": "觀察",
+    "argument": "屬於避風港資金的標的，若盤面穩定，資金可能提款，需小心追高。"
+   },
+   {
     "ep": "EP565",
     "date": "2025-06-11",
     "stance": "中性",
@@ -29275,9 +29305,9 @@
     "argument": "波動低存股型，但成長性有限。"
    }
   ],
-  "mentions": 3,
-  "latest_stance": "中性",
-  "latest_date": "2025-06-11"
+  "mentions": 4,
+  "latest_stance": "觀察",
+  "latest_date": "2026-12-16"
  },
  "HIMX": {
   "name": "Himax (奇景光電)",
@@ -31324,6 +31354,12 @@
   "market": "private",
   "timeline": [
    {
+    "ep": "EP723",
+    "date": "2026-12-16",
+    "stance": "持有中",
+    "argument": "主持人表示仍持有其股票，但批評其散播恐懼以利監管、壟斷地位，認為若真如此危險應自行停止。"
+   },
+   {
     "ep": "EP720",
     "date": "2026-12-05",
     "stance": "觀察",
@@ -31342,9 +31378,9 @@
     "argument": "獲利證明AI模型公司可行，推翻AI泡沫論，預示AI硬體投資將增加。"
    }
   ],
-  "mentions": 3,
-  "latest_stance": "觀察",
-  "latest_date": "2026-12-05"
+  "mentions": 4,
+  "latest_stance": "持有中",
+  "latest_date": "2026-12-16"
  },
  "XAI": {
   "name": "xAI",
