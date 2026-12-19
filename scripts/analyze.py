@@ -30,10 +30,7 @@ MODEL = "gemini-helium"  # 2026-12-19 使用者指定改用 gemini-helium（取�
 TEXT_MODEL = os.environ.get("GOOAYE_TEXT_MODEL", "claude-haiku-5-5")
 PAUSE_S = 30  # 免費層 TPM 有限，一集約 10 萬 token，逐集間隔避免 429
 
-# 有 vertex-sa.json 就走 Vertex 付費通道（吃 GCP 試用額度、無 20 集/天限制）。
-# 回填衝完後刪掉本檔（或解除專案帳單連結）即回到免費層日常模式。
-VERTEX_SA = ROOT / "vertex-sa.json"
-_VERTEX = {"creds": None, "project": None}
+# 2026-12-19 使用者指定拿掉 Vertex：Gemini 一律走 Google AI Studio 金鑰（repo .env）。
 
 PROMPT = """你是台股/美股 podcast 內容分析師。這是台灣 podcast《股癌》(主持人謝孟恭) 第 {key} 集
 「{title}」({pubdate}) 的完整音檔。請仔細聽完後輸出 JSON（繁體中文），格式：
@@ -96,63 +93,14 @@ def download(url, dest):
             f.write(chunk)
 
 
-def vertex_generate(key, mp3, prompt):
-    """Vertex 付費通道：ffmpeg 壓 24k 單聲道（Gemini 內部本就降到 16kbps，不損資訊）
-    → inline base64 餵 global 端點。回傳輸出文字。"""
-    import base64
-    import subprocess
-
-    from google.auth.transport.requests import Request as GARequest
-    from google.oauth2 import service_account
-
-    if _VERTEX["creds"] is None:
-        _VERTEX["creds"] = service_account.Credentials.from_service_account_file(
-            str(VERTEX_SA), scopes=["https://www.googleapis.com/auth/cloud-platform"])
-        _VERTEX["project"] = json.loads(VERTEX_SA.read_text())["project_id"]
-    if not _VERTEX["creds"].valid:
-        _VERTEX["creds"].refresh(GARequest())
-
-    small = mp3.with_suffix(".small.mp3")
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(mp3),
-                    "-ac", "1", "-b:a", "24k", str(small)], check=True)
-    body = {
-        "contents": [{"role": "user", "parts": [
-            {"inlineData": {"mimeType": "audio/mpeg",
-                            "data": base64.b64encode(small.read_bytes()).decode()}},
-            {"text": prompt}]}],
-        "generationConfig": {"temperature": 0.2, "maxOutputTokens": 65536,
-                             "thinkingConfig": {"thinkingLevel": "MINIMAL"}},
-    }
-    url = (f"https://aiplatform.googleapis.com/v1/projects/{_VERTEX['project']}"
-           f"/locations/global/publishers/google/models/{MODEL}:generateContent")
-    req = urllib.request.Request(
-        url, data=json.dumps(body).encode(),
-        headers={"Content-Type": "application/json",
-                 "Authorization": f"Bearer {_VERTEX['creds'].token}"})
-    try:
-        with urllib.request.urlopen(req, timeout=900) as r:
-            resp = json.load(r)
-    finally:
-        small.unlink(missing_ok=True)
-    cand = resp["candidates"][0]
-    if cand.get("finishReason") not in (None, "STOP"):
-        print(f"{key}: ⚠️ finish={cand.get('finishReason')}，輸出可能截斷", flush=True)
-    parts = (cand.get("content") or {}).get("parts") or []
-    if not parts:
-        raise RuntimeError(f"空回應 finish={cand.get('finishReason')} "
-                           f"feedback={resp.get('promptFeedback')}")
-    return "".join(p.get("text", "") for p in parts)
-
-
 def analyze_one(client, key, ep):
     mp3 = AUDIO / f"{key}.mp3"
     print(f"{key}: 下載音檔 ...", flush=True)
     download(ep["audio_url"], mp3)
     prompt = PROMPT.format(key=key, title=ep["title"], pubdate=ep["pubdate"])
 
-    if client is None:  # Vertex 付費模式
-        print(f"{key}: Vertex 分析中 ...", flush=True)
-        result = parse_json(vertex_generate(key, mp3, prompt))
+    if client is None:
+        raise RuntimeError("缺 Gemini client：需 repo .env 的 AI Studio 金鑰（Vertex 已移除）")
     else:
         from google.genai import types
 
@@ -204,27 +152,7 @@ def analyze_one(client, key, ep):
 
 
 def gemini_text(prompt):
-    """文字模式呼叫 gemini：有 vertex-sa.json 走 Vertex，否則用免費金鑰（AI Studio）。"""
-    if VERTEX_SA.exists():
-        from google.auth.transport.requests import Request as GARequest
-        from google.oauth2 import service_account
-        creds = service_account.Credentials.from_service_account_file(
-            str(VERTEX_SA), scopes=["https://www.googleapis.com/auth/cloud-platform"])
-        creds.refresh(GARequest())
-        project = json.loads(VERTEX_SA.read_text())["project_id"]
-        body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
-                "generationConfig": {"temperature": 0.2, "maxOutputTokens": 65536,
-                                     "thinkingConfig": {"thinkingLevel": "MINIMAL"}}}
-        url = (f"https://aiplatform.googleapis.com/v1/projects/{project}"
-               f"/locations/global/publishers/google/models/{MODEL}:generateContent")
-        req = urllib.request.Request(
-            url, data=json.dumps(body).encode(),
-            headers={"Content-Type": "application/json",
-                     "Authorization": f"Bearer {creds.token}"})
-        with urllib.request.urlopen(req, timeout=900) as r:
-            resp = json.load(r)
-        parts = (resp["candidates"][0].get("content") or {}).get("parts") or []
-        return "".join(p.get("text", "") for p in parts)
+    """文字模式呼叫 gemini：一律用 Google AI Studio 金鑰（Vertex 已移除）。"""
     from google import genai
     from google.genai import types
     client = genai.Client(api_key=gemini_key())
@@ -348,10 +276,6 @@ def main():
     if TRANSCRIBER == "whisper":
         client, pause = None, 3  # 全程走 Whisper＋文字分析，不使用音訊 client
         print(f"🎙️ Whisper 模式：Colab T4 轉錄 + 文字分析（{TEXT_MODEL}）")
-    elif VERTEX_SA.exists():
-        client = None  # Vertex 付費模式（見 VERTEX_SA 註解）
-        pause = 3
-        print("⚡ Vertex 付費模式：吃 GCP 試用額度、無日額度限制")
     else:
         if not gemini_key():
             print("❌ 缺 Gemini 金鑰：請在 repo .env 填 GOOAYE_GEMINI_KEY=（AI Studio 金鑰）")
