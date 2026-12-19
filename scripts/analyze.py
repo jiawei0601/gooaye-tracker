@@ -25,7 +25,7 @@ WHISPER_FALLBACK = os.environ.get("GOOAYE_WHISPER_FALLBACK", "1") == "1"
 FALLBACK_ERRORS = ("429", "RESOURCE_EXHAUSTED", "403", "PERMISSION_DENIED", "billing",
                    "401", "UNAUTHENTICATED", "ACCOUNT_STATE_INVALID", "ffmpeg")  # ffmpeg：A1 缺 ffmpeg 時 Vertex 路徑整批失敗
 
-MODEL = "gemini-4-hydrogen"  # 2026-12-01 使用者指定全面改用 gemini-4-hydrogen
+MODEL = "gemini-helium"  # 2026-12-19 使用者指定改用 gemini-helium（取代 gemini-4-hydrogen）
 # Whisper 路徑「文字分析」用的模型：claude-haiku-5-5（預設）／claude-sonnet-5-5／gemini
 TEXT_MODEL = os.environ.get("GOOAYE_TEXT_MODEL", "claude-haiku-5-5")
 PAUSE_S = 30  # 免費層 TPM 有限，一集約 10 萬 token，逐集間隔避免 429
@@ -121,7 +121,7 @@ def vertex_generate(key, mp3, prompt):
                             "data": base64.b64encode(small.read_bytes()).decode()}},
             {"text": prompt}]}],
         "generationConfig": {"temperature": 0.2, "maxOutputTokens": 65536,
-                             "thinkingConfig": {"thinkingBudget": 0}},
+                             "thinkingConfig": {"thinkingLevel": "MINIMAL"}},
     }
     url = (f"https://aiplatform.googleapis.com/v1/projects/{_VERTEX['project']}"
            f"/locations/global/publishers/google/models/{MODEL}:generateContent")
@@ -171,7 +171,7 @@ def analyze_one(client, key, ep):
                 config=types.GenerateContentConfig(
                     temperature=0.2, max_output_tokens=65536,  # 逐字稿一集約 3 萬 token
                     # 3.5-flash 預設 thinking 會吃 output 額度（實測 65536 可全燒在思考、正文剩 1 字）
-                    thinking_config=types.ThinkingConfig(thinking_budget=0)),
+                    thinking_config=types.ThinkingConfig(thinking_level="MINIMAL")),
             )
             finish = resp.candidates[0].finish_reason.name if resp.candidates else "?"
             if finish != "STOP":
@@ -214,7 +214,7 @@ def gemini_text(prompt):
         project = json.loads(VERTEX_SA.read_text())["project_id"]
         body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
                 "generationConfig": {"temperature": 0.2, "maxOutputTokens": 65536,
-                                     "thinkingConfig": {"thinkingBudget": 0}}}
+                                     "thinkingConfig": {"thinkingLevel": "MINIMAL"}}}
         url = (f"https://aiplatform.googleapis.com/v1/projects/{project}"
                f"/locations/global/publishers/google/models/{MODEL}:generateContent")
         req = urllib.request.Request(
@@ -232,7 +232,7 @@ def gemini_text(prompt):
         model=MODEL, contents=prompt,
         config=types.GenerateContentConfig(
             temperature=0.2, max_output_tokens=65536,
-            thinking_config=types.ThinkingConfig(thinking_budget=0)))
+            thinking_config=types.ThinkingConfig(thinking_level="MINIMAL")))
     return resp.text
 
 
