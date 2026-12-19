@@ -103,6 +103,12 @@
   "market": "US",
   "timeline": [
    {
+    "ep": "EP724",
+    "date": "2026-12-19",
+    "stance": "觀察",
+    "argument": "提到零信任與端點防護相關的廠商，被視為資安需求的受惠候選。"
+   },
+   {
     "ep": "EP677",
     "date": "2026-07-08",
     "stance": "持有中",
@@ -283,9 +289,9 @@
     "argument": "Falcon Platform採用零信任網路概念，是優秀的資安公司，未來表現看好。"
    }
   ],
-  "mentions": 30,
-  "latest_stance": "持有中",
-  "latest_date": "2026-07-08"
+  "mentions": 31,
+  "latest_stance": "觀察",
+  "latest_date": "2026-12-19"
  },
  "BABA": {
   "name": "阿里巴巴",
@@ -15457,6 +15463,12 @@
   "market": "US",
   "timeline": [
    {
+    "ep": "EP724",
+    "date": "2026-12-19",
+    "stance": "觀察",
+    "argument": "零信任領域的重要玩家，主持人提到其在這一塊有市場地位。"
+   },
+   {
     "ep": "EP430",
     "date": "2024-02-24",
     "stance": "觀察",
@@ -15469,14 +15481,20 @@
     "argument": "資安SaaS股，去年漲幅大，今年面臨估值修正。"
    }
   ],
-  "mentions": 2,
+  "mentions": 3,
   "latest_stance": "觀察",
-  "latest_date": "2024-02-24"
+  "latest_date": "2026-12-19"
  },
  "OKTA": {
   "name": "Okta",
   "market": "US",
   "timeline": [
+   {
+    "ep": "EP724",
+    "date": "2026-12-19",
+    "stance": "觀察",
+    "argument": "身分認證與權限管理的一站式平台候選，與零信任趨勢相關。"
+   },
    {
     "ep": "EP666",
     "date": "2026-05-30",
@@ -15490,9 +15508,9 @@
     "argument": "資安SaaS股，去年漲幅大，今年面臨估值修正。"
    }
   ],
-  "mentions": 2,
-  "latest_stance": "看多",
-  "latest_date": "2026-05-30"
+  "mentions": 3,
+  "latest_stance": "觀察",
+  "latest_date": "2026-12-19"
  },
  "IYM": {
   "name": "iShares US Basic Materials ETF",
@@ -22771,6 +22789,12 @@
   "market": "US",
   "timeline": [
    {
+    "ep": "EP724",
+    "date": "2026-12-19",
+    "stance": "持有中",
+    "argument": "主持人重倉博通，今年7月後因持股過重、未跟上部分題材而績效表現不佳，但整年仍不錯。"
+   },
+   {
     "ep": "EP722",
     "date": "2026-12-12",
     "stance": "觀察",
@@ -23275,9 +23299,9 @@
     "argument": "5G射頻元件股，主持人布局約一個月，已賺10-20%。"
    }
   ],
-  "mentions": 84,
-  "latest_stance": "觀察",
-  "latest_date": "2026-12-12"
+  "mentions": 85,
+  "latest_stance": "持有中",
+  "latest_date": "2026-12-19"
  },
  "3491": {
   "name": "昇達科",
@@ -24871,6 +24895,12 @@
   "market": "US",
   "timeline": [
    {
+    "ep": "EP724",
+    "date": "2026-12-19",
+    "stance": "觀察",
+    "argument": "Fortinet開始做垂直整合，佈局一站式資安服務，符合資安平台化趨勢。"
+   },
+   {
     "ep": "EP430",
     "date": "2024-02-24",
     "stance": "已出場",
@@ -24907,9 +24937,9 @@
     "argument": "資安大廠，與台灣硬體供應鏈有合作。"
    }
   ],
-  "mentions": 6,
-  "latest_stance": "已出場",
-  "latest_date": "2024-02-24"
+  "mentions": 7,
+  "latest_stance": "觀察",
+  "latest_date": "2026-12-19"
  },
  "CSCO": {
   "name": "Cisco",
@@ -24955,6 +24985,12 @@
   "market": "US",
   "timeline": [
    {
+    "ep": "EP724",
+    "date": "2026-12-19",
+    "stance": "觀察",
+    "argument": "被視為一站式資安大平台的受惠者之一，在AI攻擊時代有優勢。"
+   },
+   {
     "ep": "EP637",
     "date": "2026-02-18",
     "stance": "觀察",
@@ -24979,9 +25015,9 @@
     "argument": "資安大廠，與台灣硬體供應鏈有合作。"
    }
   ],
-  "mentions": 4,
+  "mentions": 5,
   "latest_stance": "觀察",
-  "latest_date": "2026-02-18"
+  "latest_date": "2026-12-19"
  },
  "2645": {
   "name": "星宇航空",
@@ -26320,6 +26356,12 @@
   "market": "US",
   "timeline": [
    {
+    "ep": "EP724",
+    "date": "2026-12-19",
+    "stance": "觀察",
+    "argument": "被列為一站式資安大平台的候選，有機會受惠於資安整合趨勢。"
+   },
+   {
     "ep": "EP717",
     "date": "2026-11-25",
     "stance": "觀察",
@@ -26536,9 +26578,9 @@
     "argument": "雲端概念股之一，屬於主持人配置的族群。"
    }
   ],
-  "mentions": 36,
+  "mentions": 37,
   "latest_stance": "觀察",
-  "latest_date": "2026-11-25"
+  "latest_date": "2026-12-19"
  },
  "DDOG": {
   "name": "DataDog",

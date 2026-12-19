@@ -76,6 +76,12 @@
  "資安": {
   "timeline": [
    {
+    "ep": "EP724",
+    "date": "2026-12-19",
+    "stance": "看多",
+    "view": "AI駭客推動企業走向一站式資安平台與零信任，資安需求與併購機會持續，PQC與換代需求也有助益。"
+   },
+   {
     "ep": "EP723",
     "date": "2026-12-16",
     "stance": "觀察",
@@ -166,9 +172,9 @@
     "view": "持續看好資安類股，因SolarWinds攻擊事件帶動需求，零信任網路是長期趨勢。"
    }
   ],
-  "mentions": 15,
-  "latest_stance": "觀察",
-  "latest_date": "2026-12-16"
+  "mentions": 16,
+  "latest_stance": "看多",
+  "latest_date": "2026-12-19"
  },
  "電動車": {
   "timeline": [
@@ -8218,6 +8224,12 @@
  "網通": {
   "timeline": [
    {
+    "ep": "EP724",
+    "date": "2026-12-19",
+    "stance": "觀察",
+    "view": "PQC時代需要裝置換代，網通與端點裝置換機需求可能浮現，但網通長期表現偏弱，需要觀察。"
+   },
+   {
     "ep": "EP631",
     "date": "2026-01-28",
     "stance": "觀察",
@@ -8494,9 +8506,9 @@
     "view": "與伺服器相關，受惠於5G建置與遠距需求。"
    }
   ],
-  "mentions": 46,
+  "mentions": 47,
   "latest_stance": "觀察",
-  "latest_date": "2026-01-28"
+  "latest_date": "2026-12-19"
  },
  "服務業": {
   "timeline": [
@@ -12336,6 +12348,12 @@
  "機器人": {
   "timeline": [
    {
+    "ep": "EP724",
+    "date": "2026-12-19",
+    "stance": "觀察",
+    "view": "機器人可能提早反映未來需求，類似當年CPU題材，須注意中國在機械零件的傾銷與美國政府的管制動作。"
+   },
+   {
     "ep": "EP717",
     "date": "2026-11-25",
     "stance": "觀察",
@@ -12420,9 +12438,9 @@
     "view": "Optimus機器人將在未來7-10年取代重複性與危險工作，帶動台積電等供應鏈機會。"
    }
   ],
-  "mentions": 14,
+  "mentions": 15,
   "latest_stance": "觀察",
-  "latest_date": "2026-11-25"
+  "latest_date": "2026-12-19"
  },
  "RISC-V": {
   "timeline": [
@@ -17117,6 +17135,12 @@
  "AI軟體": {
   "timeline": [
    {
+    "ep": "EP724",
+    "date": "2026-12-19",
+    "stance": "觀察",
+    "view": "對聽眾提及的美國AI軟體股邏輯表示理解，認為能把token快速轉為營收的標的值得觀察。"
+   },
+   {
     "ep": "EP692",
     "date": "2026-08-29",
     "stance": "看多",
@@ -17165,9 +17189,9 @@
     "view": "軟體展後若市場興趣未升，可能維持盤整，但資金有機會流入。"
    }
   ],
-  "mentions": 8,
-  "latest_stance": "看多",
-  "latest_date": "2026-08-29"
+  "mentions": 9,
+  "latest_stance": "觀察",
+  "latest_date": "2026-12-19"
  },
  "IPC": {
   "timeline": [
@@ -21999,6 +22023,45 @@
   "mentions": 1,
   "latest_stance": "觀察",
   "latest_date": "2026-12-16"
+ },
+ "老AI與老裝置": {
+  "timeline": [
+   {
+    "ep": "EP724",
+    "date": "2026-12-19",
+    "stance": "看多",
+    "view": "大跌後部分被視為已炒完的老AI與老裝置出現stupid cheap，但須確認獲利不會提前下修，且有預收款的標的較有保障。"
+   }
+  ],
+  "mentions": 1,
+  "latest_stance": "看多",
+  "latest_date": "2026-12-19"
+ },
+ "AI基礎建設": {
+  "timeline": [
+   {
+    "ep": "EP724",
+    "date": "2026-12-19",
+    "stance": "中性",
+    "view": "鏟子股今年表現突出，明年可能是主軸，但不必放棄，只要估值不過高、需求為實質用量，仍可持續表現；資金可適度降低。"
+   }
+  ],
+  "mentions": 1,
+  "latest_stance": "中性",
+  "latest_date": "2026-12-19"
+ },
+ "生技醫療AI": {
+  "timeline": [
+   {
+    "ep": "EP724",
+    "date": "2026-12-19",
+    "stance": "觀察",
+    "view": "理論上AI能加速新藥研發，但主持人對產業實際成效不確定，不宜輕易買單純題材。"
+   }
+  ],
+  "mentions": 1,
+  "latest_stance": "觀察",
+  "latest_date": "2026-12-19"
  },
  "人造肉": {
   "timeline": [
