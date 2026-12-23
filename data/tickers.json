@@ -10177,6 +10177,12 @@
   "market": "TW",
   "timeline": [
    {
+    "ep": "EP725",
+    "date": "2026-12-23",
+    "stance": "觀察",
+    "argument": "資安與網通概念下快速被資金追捧，屬於反應很快的題材股，需留意籌碼不穩。"
+   },
+   {
     "ep": "EP660",
     "date": "2026-05-09",
     "stance": "觀察",
@@ -10255,9 +10261,9 @@
     "argument": "減碼中美晶集團後換入，仍有上漲。"
    }
   ],
-  "mentions": 13,
+  "mentions": 14,
   "latest_stance": "觀察",
-  "latest_date": "2026-05-09"
+  "latest_date": "2026-12-23"
  },
  "2354": {
   "name": "鴻準",
@@ -20854,6 +20860,12 @@
   "market": "US",
   "timeline": [
    {
+    "ep": "EP725",
+    "date": "2026-12-23",
+    "stance": "觀察",
+    "argument": "提到其為美系企業網通晶片代表，資安升級需求可能帶動，但未明確表態。"
+   },
+   {
     "ep": "EP704",
     "date": "2026-10-10",
     "stance": "看多",
@@ -21202,9 +21214,9 @@
     "argument": "通訊營收佔比約40%，是通訊產業重點標的。"
    }
   ],
-  "mentions": 58,
-  "latest_stance": "看多",
-  "latest_date": "2026-10-10"
+  "mentions": 59,
+  "latest_stance": "觀察",
+  "latest_date": "2026-12-23"
  },
  "ON": {
   "name": "安森美半導體",
@@ -24946,6 +24958,12 @@
   "market": "US",
   "timeline": [
    {
+    "ep": "EP725",
+    "date": "2026-12-23",
+    "stance": "觀察",
+    "argument": "聽眾提問相關，主持人未明確表態，僅說明資安升級相關的網通設備採購脈絡。"
+   },
+   {
     "ep": "EP563",
     "date": "2025-06-04",
     "stance": "觀察",
@@ -24976,9 +24994,9 @@
     "argument": "資安大廠，與台灣硬體供應鏈有合作。"
    }
   ],
-  "mentions": 5,
+  "mentions": 6,
   "latest_stance": "觀察",
-  "latest_date": "2025-06-04"
+  "latest_date": "2026-12-23"
  },
  "PANW": {
   "name": "Palo Alto Networks",
@@ -29206,6 +29224,12 @@
   "market": "TW",
   "timeline": [
    {
+    "ep": "EP725",
+    "date": "2026-12-23",
+    "stance": "觀察",
+    "argument": "因 50G PON 支援 AES-256，被市場納入資安相關題材，但主持人認為市場想像空間可能過度。"
+   },
+   {
     "ep": "EP702",
     "date": "2026-10-03",
     "stance": "觀察",
@@ -29224,9 +29248,9 @@
     "argument": ""
    }
   ],
-  "mentions": 3,
+  "mentions": 4,
   "latest_stance": "觀察",
-  "latest_date": "2026-10-03"
+  "latest_date": "2026-12-23"
  },
  "雷亞光電": {
   "name": "雷亞光電",
@@ -31396,6 +31420,12 @@
   "market": "private",
   "timeline": [
    {
+    "ep": "EP725",
+    "date": "2026-12-23",
+    "stance": "持有中",
+    "argument": "手上仍有部位但對公司信仰低，設定嚴格移動停利，時間或狀況不對就立刻離場。"
+   },
+   {
     "ep": "EP723",
     "date": "2026-12-16",
     "stance": "持有中",
@@ -31420,9 +31450,9 @@
     "argument": "獲利證明AI模型公司可行，推翻AI泡沫論，預示AI硬體投資將增加。"
    }
   ],
-  "mentions": 4,
+  "mentions": 5,
   "latest_stance": "持有中",
-  "latest_date": "2026-12-16"
+  "latest_date": "2026-12-23"
  },
  "XAI": {
   "name": "xAI",
@@ -31873,6 +31903,12 @@
   "market": "US",
   "timeline": [
    {
+    "ep": "EP725",
+    "date": "2026-12-23",
+    "stance": "觀察",
+    "argument": "聽眾買進後持續上漲，主持人回應以不賣不操作為原則，未給出明確個股看法。"
+   },
+   {
     "ep": "EP703",
     "date": "2026-10-07",
     "stance": "觀察",
@@ -31885,9 +31921,9 @@
     "argument": "為 Situational Awareness 基金持股之一，主持人未直接評論。"
    }
   ],
-  "mentions": 2,
+  "mentions": 3,
   "latest_stance": "觀察",
-  "latest_date": "2026-10-07"
+  "latest_date": "2026-12-23"
  },
  "SNDK": {
   "name": "SanDisk",

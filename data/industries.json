@@ -76,6 +76,12 @@
  "資安": {
   "timeline": [
    {
+    "ep": "EP725",
+    "date": "2026-12-23",
+    "stance": "觀察",
+    "view": "題材已發酵一段時間，產業趨勢正確，但短線漲幅大、籌碼不穩，需留意回檔風險。"
+   },
+   {
     "ep": "EP724",
     "date": "2026-12-19",
     "stance": "看多",
@@ -172,9 +178,9 @@
     "view": "持續看好資安類股，因SolarWinds攻擊事件帶動需求，零信任網路是長期趨勢。"
    }
   ],
-  "mentions": 16,
-  "latest_stance": "看多",
-  "latest_date": "2026-12-19"
+  "mentions": 17,
+  "latest_stance": "觀察",
+  "latest_date": "2026-12-23"
  },
  "電動車": {
   "timeline": [
@@ -12060,15 +12066,21 @@
  "網通晶片": {
   "timeline": [
    {
+    "ep": "EP725",
+    "date": "2026-12-23",
+    "stance": "觀察",
+    "view": "受資安題材帶動快速上漲，但傳導路徑是從資安業者到網通廠再到晶片商，籌碼不穩定，需小心。"
+   },
+   {
     "ep": "EP266",
     "date": "2022-07-30",
     "stance": "看多",
     "view": "受庫存修正影響較小，博通等表現相對穩健。"
    }
   ],
-  "mentions": 1,
-  "latest_stance": "看多",
-  "latest_date": "2022-07-30"
+  "mentions": 2,
+  "latest_stance": "觀察",
+  "latest_date": "2026-12-23"
  },
  "食品": {
   "timeline": [
@@ -21796,6 +21808,12 @@
  "衛星": {
   "timeline": [
    {
+    "ep": "EP725",
+    "date": "2026-12-23",
+    "stance": "中性",
+    "view": "中長期故事成立，但短期數字（如 2028、2029 設 5G）仍有疑慮，漲多後不宜急追。"
+   },
+   {
     "ep": "EP723",
     "date": "2026-12-16",
     "stance": "觀察",
@@ -21838,9 +21856,9 @@
     "view": "近期盤勢中相對強勢，是他認為抓得不錯的增量族群，但也承認相對強並不足以避免整體下跌。"
    }
   ],
-  "mentions": 7,
-  "latest_stance": "觀察",
-  "latest_date": "2026-12-16"
+  "mentions": 8,
+  "latest_stance": "中性",
+  "latest_date": "2026-12-23"
  },
  "消費必需品": {
   "timeline": [
@@ -22062,6 +22080,58 @@
   "mentions": 1,
   "latest_stance": "觀察",
   "latest_date": "2026-12-19"
+ },
+ "Frontier AI 模型商": {
+  "timeline": [
+   {
+    "ep": "EP725",
+    "date": "2026-12-23",
+    "stance": "看空",
+    "view": "算力掌握在他人手中、需持續放出恐懼言論並擴大投資，商業模式像在刀口上賺錢，不是好生意。"
+   }
+  ],
+  "mentions": 1,
+  "latest_stance": "看空",
+  "latest_date": "2026-12-23"
+ },
+ "開源 AI 模型": {
+  "timeline": [
+   {
+    "ep": "EP725",
+    "date": "2026-12-23",
+    "stance": "看多",
+    "view": "認為開源與開放模型應被主推，避免 AI 掌握在少數人手中，權力集中才是最壞的狀況。"
+   }
+  ],
+  "mentions": 1,
+  "latest_stance": "看多",
+  "latest_date": "2026-12-23"
+ },
+ "Neocloud": {
+  "timeline": [
+   {
+    "ep": "EP725",
+    "date": "2026-12-23",
+    "stance": "看空",
+    "view": "風險很大，主持人當初未參與，目前部分個股摔幅重，長期表現不如整體 AI 族群。"
+   }
+  ],
+  "mentions": 1,
+  "latest_stance": "看空",
+  "latest_date": "2026-12-23"
+ },
+ "AI 應用軟體（功能型 SaaS）": {
+  "timeline": [
+   {
+    "ep": "EP725",
+    "date": "2026-12-23",
+    "stance": "看空",
+    "view": "單一功能型 SaaS 最容易被 AI 打爆，需具備垂直整合與領域深度才有護城河。"
+   }
+  ],
+  "mentions": 1,
+  "latest_stance": "看空",
+  "latest_date": "2026-12-23"
  },
  "人造肉": {
   "timeline": [
