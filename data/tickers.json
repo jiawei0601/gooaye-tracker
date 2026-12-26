@@ -403,6 +403,12 @@
   "market": "US",
   "timeline": [
    {
+    "ep": "EP726",
+    "date": "2026-12-26",
+    "stance": "觀察",
+    "argument": "Optimus 可能進工廠量產，但目前數量約幾千台，市場的大量預期需謹慎看待；馬斯克也可能隨時在 X 上帶動話題。"
+   },
+   {
     "ep": "EP717",
     "date": "2026-11-25",
     "stance": "觀察",
@@ -1867,9 +1873,9 @@
     "argument": "長期看好但已減碼，短期不追買，等回檔後再考慮。"
    }
   ],
-  "mentions": 244,
+  "mentions": 245,
   "latest_stance": "觀察",
-  "latest_date": "2026-11-25"
+  "latest_date": "2026-12-26"
  },
  "AAPL": {
   "name": "蘋果",
@@ -19741,6 +19747,12 @@
   "market": "US",
   "timeline": [
    {
+    "ep": "EP726",
+    "date": "2026-12-26",
+    "stance": "觀察",
+    "argument": "浸潤式 DUV 機台（如 1970、1980 等型號）是此次封禁的核心，後續維修與耗材限制影響值得追蹤。"
+   },
+   {
     "ep": "EP707",
     "date": "2026-10-21",
     "stance": "觀察",
@@ -19831,9 +19843,9 @@
     "argument": "提及股價從800跌到600變便宜，但未表態。"
    }
   ],
-  "mentions": 15,
+  "mentions": 16,
   "latest_stance": "觀察",
-  "latest_date": "2026-10-21"
+  "latest_date": "2026-12-26"
  },
  "6213": {
   "name": "聯茂",
@@ -32254,6 +32266,36 @@
   "mentions": 1,
   "latest_stance": "觀察",
   "latest_date": "2026-12-05"
+ },
+ "8035": {
+  "name": "東京威力科創（TEL）",
+  "market": "other",
+  "timeline": [
+   {
+    "ep": "EP726",
+    "date": "2026-12-26",
+    "stance": "觀察",
+    "argument": "中國營收佔比高，但股價在利空後沒有明顯大跌，顯示市場可能已部分反映利空。"
+   }
+  ],
+  "mentions": 1,
+  "latest_stance": "觀察",
+  "latest_date": "2026-12-26"
+ },
+ "華固": {
+  "name": "華固（聽眾提問，代號未確認）",
+  "market": "TW",
+  "timeline": [
+   {
+    "ep": "EP726",
+    "date": "2026-12-26",
+    "stance": "觀察",
+    "argument": "主持人僅解釋投信與外資對坐、期現價差可能的套利結構，認為大多是猜測，未表態看法。"
+   }
+  ],
+  "mentions": 1,
+  "latest_stance": "觀察",
+  "latest_date": "2026-12-26"
  },
  "WCLD": {
   "name": "WisdomTree Cloud Computing ETF",
