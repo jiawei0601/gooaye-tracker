@@ -14938,6 +14938,12 @@
   "market": "TW",
   "timeline": [
    {
+    "ep": "EP727",
+    "date": "2026-12-30",
+    "stance": "觀察",
+    "argument": "庫存偏高需要小心，但其 AI 曝險低，高庫存可能與零組件漲價相關，不一定是壞事。"
+   },
+   {
     "ep": "EP699",
     "date": "2026-09-23",
     "stance": "看空",
@@ -14974,9 +14980,9 @@
     "argument": "股價長期低迷因營收獲利不佳，需革命性產品才能帶動。"
    }
   ],
-  "mentions": 6,
-  "latest_stance": "看空",
-  "latest_date": "2026-09-23"
+  "mentions": 7,
+  "latest_stance": "觀察",
+  "latest_date": "2026-12-30"
  },
  "META": {
   "name": "臉書",
@@ -22813,6 +22819,12 @@
   "market": "US",
   "timeline": [
    {
+    "ep": "EP727",
+    "date": "2026-12-30",
+    "stance": "持有中",
+    "argument": "曾深套，近期回到約 400 元，主持人選擇續抱等待，視為回穩跡象。"
+   },
+   {
     "ep": "EP724",
     "date": "2026-12-19",
     "stance": "持有中",
@@ -23323,9 +23335,9 @@
     "argument": "5G射頻元件股，主持人布局約一個月，已賺10-20%。"
    }
   ],
-  "mentions": 85,
+  "mentions": 86,
   "latest_stance": "持有中",
-  "latest_date": "2026-12-19"
+  "latest_date": "2026-12-30"
  },
  "3491": {
   "name": "昇達科",
@@ -32296,6 +32308,51 @@
   "mentions": 1,
   "latest_stance": "觀察",
   "latest_date": "2026-12-26"
+ },
+ "CDNS": {
+  "name": "Cadence",
+  "market": "US",
+  "timeline": [
+   {
+    "ep": "EP727",
+    "date": "2026-12-30",
+    "stance": "觀察",
+    "argument": "因對中管制而跌幅很大，中國營收占比高，主要是出口管制衝擊，AI 疑慮偏過度反應。"
+   }
+  ],
+  "mentions": 1,
+  "latest_stance": "觀察",
+  "latest_date": "2026-12-30"
+ },
+ "SNPS": {
+  "name": "Synopsys",
+  "market": "US",
+  "timeline": [
+   {
+    "ep": "EP727",
+    "date": "2026-12-30",
+    "stance": "觀察",
+    "argument": "未完成訂單創新高、明年指引優於今年，認為 AI 利空被過度反應，但需識別後續能站穩的公司。"
+   }
+  ],
+  "mentions": 1,
+  "latest_stance": "觀察",
+  "latest_date": "2026-12-30"
+ },
+ "未確認": {
+  "name": "永道",
+  "market": "TW",
+  "timeline": [
+   {
+    "ep": "EP727",
+    "date": "2026-12-30",
+    "stance": "觀察",
+    "argument": "RFID 相關題材有機會，公司已有獲利轉好與美國廠上線等利多，主持人長期關注該產業。"
+   }
+  ],
+  "mentions": 1,
+  "latest_stance": "觀察",
+  "latest_date": "2026-12-30"
  },
  "WCLD": {
   "name": "WisdomTree Cloud Computing ETF",
