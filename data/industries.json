@@ -10628,6 +10628,12 @@
  "成熟製程": {
   "timeline": [
    {
+    "ep": "EP728",
+    "date": "2027-01-02",
+    "stance": "觀察",
+    "view": "若中國新機台遭封鎖可能出現轉單，但主持人認為轉單幅度不會太大。"
+   },
+   {
     "ep": "EP726",
     "date": "2026-12-26",
     "stance": "中性",
@@ -10640,9 +10646,9 @@
     "view": "成熟製程缺貨將在2022年大幅改善，相關公司因漲價而起的動能可能減弱。"
    }
   ],
-  "mentions": 2,
-  "latest_stance": "中性",
-  "latest_date": "2026-12-26"
+  "mentions": 3,
+  "latest_stance": "觀察",
+  "latest_date": "2027-01-02"
  },
  "個人電腦": {
   "timeline": [
@@ -22244,6 +22250,32 @@
   "mentions": 1,
   "latest_stance": "觀察",
   "latest_date": "2026-12-30"
+ },
+ "AI 資料中心": {
+  "timeline": [
+   {
+    "ep": "EP728",
+    "date": "2027-01-02",
+    "stance": "觀察",
+    "view": "Permit 與電力是影響資料中心落地的關鍵瓶頸，屬於與人相關的環節。"
+   }
+  ],
+  "mentions": 1,
+  "latest_stance": "觀察",
+  "latest_date": "2027-01-02"
+ },
+ "Agentic AI 軟體": {
+  "timeline": [
+   {
+    "ep": "EP728",
+    "date": "2027-01-02",
+    "stance": "觀察",
+    "view": "目前通用能力仍有限，專項應用已相當好用；2026 下半年才開始真正變強。"
+   }
+  ],
+  "mentions": 1,
+  "latest_stance": "觀察",
+  "latest_date": "2027-01-02"
  },
  "人造肉": {
   "timeline": [

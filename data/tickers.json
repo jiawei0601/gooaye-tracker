@@ -9805,6 +9805,12 @@
   "market": "TW",
   "timeline": [
    {
+    "ep": "EP728",
+    "date": "2027-01-02",
+    "stance": "看空",
+    "argument": "主持人表示不喜歡聯電，偏好世界先進，並未提出具體理由。"
+   },
+   {
     "ep": "EP638",
     "date": "2026-02-21",
     "stance": "觀察",
@@ -9955,14 +9961,20 @@
     "argument": "產能滿載，可能因中芯制裁受惠漲價題材。"
    }
   ],
-  "mentions": 25,
-  "latest_stance": "觀察",
-  "latest_date": "2026-02-21"
+  "mentions": 26,
+  "latest_stance": "看空",
+  "latest_date": "2027-01-02"
  },
  "5347": {
   "name": "世界先進",
   "market": "TW",
   "timeline": [
+   {
+    "ep": "EP728",
+    "date": "2027-01-02",
+    "stance": "看多",
+    "argument": "主持人表示自己相對喜歡世界先進，因其承接台積電成熟製程的釋出訂單，有大哥帶的感覺。"
+   },
    {
     "ep": "EP660",
     "date": "2026-05-09",
@@ -10036,9 +10048,9 @@
     "argument": "新加坡新廠可能吃下中芯掉下來的產能，但制裁未確定。"
    }
   ],
-  "mentions": 12,
+  "mentions": 13,
   "latest_stance": "看多",
-  "latest_date": "2026-05-09"
+  "latest_date": "2027-01-02"
  },
  "6770": {
   "name": "力積電",
